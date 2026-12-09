@@ -41,6 +41,13 @@ async function openRole(T, role, from) {
 }
 // clica no botão visível com exatamente este texto
 const clickText = (w, t) => w.evaluate(t => { const b = [...document.querySelectorAll("button")].find(b => b.innerText.trim() === t && b.offsetParent); if (!b) throw new Error("botão " + t + " não encontrado"); b.click(); }, t);
+// marca um lance: tecla, avaliação e (na interface nova) pula a escolha do árbitro
+async function marcaLance(w, tecla = "1", av = "Correta") {
+  await w.keyboard.press(tecla); await w.waitForTimeout(400); await clickText(w, av); await w.waitForTimeout(300);
+  await w.evaluate(() => { const b = [...document.querySelectorAll("button")].find(b => b.innerText.trim() === "Pular" && b.offsetParent); if (b) b.click(); });
+  await w.waitForTimeout(300);
+}
+const aba = (w, t) => w.evaluate(t => { const b = document.querySelector(`.ed-stabs [data-st="${t}"]`); if (b) b.click(); }, t);
 function check(cond, msg) { if (!cond) throw new Error(msg); }
 
 const TESTS = {
@@ -61,17 +68,16 @@ const TESTS = {
       const t0 = Date.now(); await w.waitForFunction(() => !/Detectando/.test(document.body.innerText), null, { timeout: 15000 });
       const fpsMs = Date.now() - t0;
       await w.waitForTimeout(1500);
-      await w.keyboard.press("1"); await w.waitForTimeout(400);
-      await clickText(w, "Correta"); await w.waitForTimeout(600);
+      await marcaLance(w);
       const n1 = await w.locator("#evBody tr").count(); check(n1 === 1, `lance não marcado (linhas: ${n1})`);
       await w.waitForTimeout(500); await w.click("#bUndo"); await w.waitForTimeout(400);
-      check(/Nenhum evento/.test(await w.locator("#evBody").innerText()), "desfazer não removeu o lance");
+      check(/Nenhum (evento|lance)/.test(await w.locator("#evBody").innerText()), "desfazer não removeu o lance");
       await w.click("#bRedo"); await w.waitForTimeout(400);
       check(await w.locator("#evBody tr").count() === 1, "refazer não voltou o lance");
-      await w.fill("#aTitle", "Teste de edição");
+      await aba(w, "jogo"); await w.fill("#aTitle", "Teste de edição");
       await w.click("#aSave"); await w.waitForTimeout(800);
       const st = await w.innerText("#aStatus"); check(/Salv/i.test(st), "não salvou: " + st);
-      await w.reload(); await w.waitForTimeout(2000);
+      await w.reload(); await w.waitForTimeout(2000); await aba(w, "jogo");
       const saved = await w.locator("#savedList li .ttl").allInnerTexts();
       check(saved.includes("Teste de edição"), "análise salva não aparece depois de recarregar: " + saved.join(","));
       await w.waitForTimeout(600);
@@ -79,6 +85,47 @@ const TESTS = {
       check(disk.includes("Teste de edição"), "a análise não foi gravada no arquivo de dados do app");
       check(!T.errs.length, "erros: " + T.errs.join(" | "));
       return { salvas: saved.length, deteccaoQps_ms: fpsMs };
+    } finally { await T.app.close(); }
+  },
+  async tela() {
+    const T = await launch("tela");
+    try {
+      const w = await openRole(T, "edit"); await w.setViewportSize({ width: 1440, height: 900 }); await w.waitForTimeout(500);
+      await w.setInputFiles("#fileA", path.join(MEDIA, "jogo.mp4"));
+      await w.waitForFunction(() => !document.querySelector("#aSave").disabled && !/Detectando/.test(document.body.innerText), null, { timeout: 30000 });
+      await w.waitForTimeout(800);
+      const L = await w.evaluate(() => { const v = document.querySelector(".pane video, .pane canvas"); const st = document.querySelector("#stage").getBoundingClientRect();
+        return { stageW: st.width, stageH: st.height, scroll: document.scrollingElement.scrollHeight - innerHeight, timeline: !document.querySelector("#layers").hidden, abas: document.querySelectorAll(".ed-stabs button").length }; });
+      check(L.scroll <= 2, "a tela ainda rola a página: " + L.scroll + " px");
+      check(L.stageW >= 1440 * 0.6, "o vídeo ficou estreito: " + Math.round(L.stageW) + " px");
+      check(L.timeline, "a linha do tempo não está à vista");
+      check(L.abas === 4, "o painel lateral não tem as 4 abas");
+      // abas do painel
+      await aba(w, "relatorio"); check(await w.evaluate(() => [...document.querySelectorAll("#side > .sec")].filter(s => s.offsetParent).every(s => s.dataset.tab === "relatorio")), "a aba Relatório mostra outras seções");
+      await aba(w, "lances");
+      // miniaturas na faixa Vídeo e prévia na barra
+      await w.waitForSelector(".ly-film", { timeout: 20000 });
+      const sb = await w.locator("#seek").boundingBox(); await w.mouse.move(sb.x + sb.width * 0.5, sb.y + sb.height / 2); await w.waitForTimeout(300);
+      check(await w.evaluate(() => !document.querySelector(".th-tip").hidden), "a prévia sobre a barra não apareceu");
+      await w.mouse.move(10, 10);
+      // tocar para trás
+      await w.evaluate(() => { const r = document.querySelector("#seek"); r.value = String(+r.max * 0.2); r.dispatchEvent(new Event("input", { bubbles: true })); });
+      await w.waitForTimeout(500); const t1 = await w.innerText("#tcTime");
+      await w.keyboard.press("Shift+Space"); await w.waitForTimeout(1200); await w.keyboard.press("Space");
+      const t2 = await w.innerText("#tcTime");
+      const sec = t => { const [m, s] = t.trim().split(":"); return +m * 60 + parseFloat(s.replace(",", ".")); };
+      check(sec(t2) < sec(t1) - 0.2, `não tocou para trás (${t1} → ${t2})`);
+      // folha de atalhos e tecla trocada: P também toca/pausa
+      await w.keyboard.press("Shift+Slash"); await w.waitForTimeout(300);
+      check(await w.evaluate(() => { const m = document.querySelector("#ksModal"); return !!m && !m.hidden; }), "a folha de atalhos não abriu");
+      await w.locator(".ks-list[data-ctx=edicao] .ks-key.edit").first().click(); await w.keyboard.press("p"); await w.waitForTimeout(200);
+      await w.keyboard.press("Escape"); await w.waitForTimeout(200);
+      const a = await w.innerText("#tcTime"); await w.keyboard.press("p"); await w.waitForTimeout(900); await w.keyboard.press("p");
+      const b = await w.innerText("#tcTime"); check(sec(b) > sec(a) + 0.3, `a tecla P não tocou o vídeo (${a} → ${b})`);
+      // vídeo num formato que o navegador não abre: o app converte
+      await w.setInputFiles("#fileA", path.join(MEDIA, "jogo.avi"));
+      await w.waitForFunction(() => /convertido/i.test(document.querySelector("#aStatus").textContent), null, { timeout: 60000 });
+      check(!T.errs.length, "erros: " + T.errs.join(" | "));
     } finally { await T.app.close(); }
   },
   async recuperacao() {
@@ -89,7 +136,7 @@ const TESTS = {
       await w.setInputFiles("#fileA", path.join(MEDIA, "jogo.mp4"));
       await w.waitForFunction(() => !document.querySelector("#aSave").disabled && !/Detectando/.test(document.body.innerText), null, { timeout: 30000 });
       await w.evaluate(() => { document.querySelector("#aTitle").value = "Jogo recuperado"; document.querySelector("#aTitle").dispatchEvent(new Event("input")); });
-      await w.waitForTimeout(1200); await w.keyboard.press("1"); await w.waitForTimeout(500); await clickText(w, "Correta");
+      await w.waitForTimeout(1200); await marcaLance(w); await aba(w, "jogo");
       await w.waitForTimeout(2500);
       // .hrfbf da Edição
       const hr = path.join(OUT, "edicao.hrfbf"); await dlg(T.app, "save", hr);
@@ -104,7 +151,7 @@ const TESTS = {
     try {
       await T2.home.waitForSelector("#homeRecent li.h-rec", { timeout: 5000 });
       const [w] = await Promise.all([T2.app.waitForEvent("window"), T2.home.click("#homeRecent li.h-rec .btn.primary")]);
-      await w.waitForFunction(() => document.querySelectorAll("#evBody tr").length === 1 && !/Nenhum evento/.test(document.querySelector("#evBody").innerText), null, { timeout: 30000 });
+      await w.waitForFunction(() => document.querySelectorAll("#evBody tr").length === 1 && !/Nenhum (evento|lance)/.test(document.querySelector("#evBody").innerText), null, { timeout: 30000 });
       check(/Recuperada/.test(await w.innerText("#aStatus")), "não avisou a recuperação");
       // e o .hrfbf da Edição abre direto, com o vídeo
       await w.evaluate(p => window.__hrAction("hrfbf:" + p), path.join(OUT, "edicao.hrfbf")); await w.waitForTimeout(1500);

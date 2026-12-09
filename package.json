@@ -1,7 +1,7 @@
 {
   "name": "handball-referee",
   "productName": "Handball Referee",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "Handball Referee - Frame by Frame. Criado por Dr. Adilson Rocha Ferreira.",
   "author": "Dr. Adilson Rocha Ferreira",
   "main": "main.js",

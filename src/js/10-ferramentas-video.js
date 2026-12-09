@@ -318,7 +318,7 @@ function renderClipList(p) {
       btn("▲", "Passar para antes", () => moveClip(p, k, k - 1), k === 0),
       btn("▼", "Passar para depois", () => moveClip(p, k, k + 1), k === n - 1),
       btn("Duplicar", "Coloca este mesmo vídeo de novo, logo depois", () => duplicateClip(p, k), !c.file),
-      ...(n > 1 ? [btn("Tirar", "Tira este vídeo da sequência (Restaurar cortes devolve)", () => editSeq(p, () => { p.cuts.push({ from: c.off, to: c.off + c.duration }); }))] : []));
+      ...(n > 1 ? [btn("Tirar", "Tira este vídeo da sequência (Restaurar partes devolve)", () => editSeq(p, () => { p.cuts.push({ from: c.off, to: c.off + c.duration }); }))] : []));
     li.addEventListener("click", () => { p.pause(); seekAll(p.progAt(c.off) + 1e-3); });
     ul.appendChild(li);
   });

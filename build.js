@@ -10,7 +10,7 @@ app += fs.readFileSync(S("js/" + globais), "utf8") + "(() => {\n\"use strict\";\
 for (const f of mods) app += `\n/* ===== ${f} ===== */\n` + fs.readFileSync(S("js/" + f), "utf8");
 app += "\n})();\n";
 fs.writeFileSync(A("app.js"), app);
-const css = ["base.css", "fontes.css", "app.css"].map(f => `/* ===== ${f} ===== */\n` + fs.readFileSync(S("css/" + f), "utf8")).join("\n");
+const css = ["base.css", "fontes.css", "app.css", "edicao-mac.css"].map(f => `/* ===== ${f} ===== */\n` + fs.readFileSync(S("css/" + f), "utf8")).join("\n");
 fs.writeFileSync(A("app.css"), css);
 for (const f of fs.readdirSync(S("fonts"))) fs.copyFileSync(S("fonts/" + f), A("fonts/" + f));
 fs.copyFileSync(S("tutorial.html"), A("tutorial.html"));

@@ -348,6 +348,64 @@ ipcMain.handle("media:probe", async (_, p) => {
   }
   return info;
 });
+// miniaturas para a linha do tempo: uma tira de quadros-chave numa imagem só (guardada em cache)
+const THUMBS = () => path.join(app.getPath("userData"), "miniaturas"), CONV = () => path.join(app.getPath("userData"), "convertidos");
+const fileKey = p => { const st = fs.statSync(p); return require("crypto").createHash("sha1").update(p + "|" + st.size + "|" + st.mtimeMs).digest("hex").slice(0, 16); };
+async function probeInfo(p) {
+  const r = await run(FFMPEG, ["-hide_banner", "-i", p]); const t = r.err || "", info = {};
+  const d = /Duration: (\d+):(\d+):(\d+(?:\.\d+)?)/.exec(t); if (d) info.duration = +d[1] * 3600 + +d[2] * 60 + +d[3];
+  const v = /Stream #[^\n]*Video: (\w+)[^\n]*/.exec(t); if (v) info.vcodec = v[1];
+  const a = /Stream #[^\n]*Audio: (\w+)/.exec(t); if (a) info.acodec = a[1];
+  return info;
+}
+const thumbJobs = new Map();
+ipcMain.handle("media:thumbs", async (_, p, n) => {
+  try {
+    if (!p || !fs.existsSync(p)) return null;
+    n = Math.max(8, Math.min(240, n | 0 || 60));
+    const out = path.join(THUMBS(), `${fileKey(p)}-${n}.jpg`);
+    if (!fs.existsSync(out)) {
+      if (!thumbJobs.has(out)) thumbJobs.set(out, (async () => {
+        fs.mkdirSync(THUMBS(), { recursive: true });
+        const info = await probeInfo(p); const dur = info.duration || 0; if (!dur) return;
+        const tmp = out + ".tmp.jpg";
+        const r = await run(FFMPEG, ["-hide_banner", "-loglevel", "error", "-y", "-skip_frame", "nokey", "-i", p, "-an", "-vf", `fps=${(n / dur).toFixed(6)},scale=160:90:force_original_aspect_ratio=decrease,pad=160:90:(ow-iw)/2:(oh-ih)/2,tile=${n}x1`, "-frames:v", "1", "-q:v", "7", tmp]);
+        if (r.code === 0 && fs.existsSync(tmp)) { fs.renameSync(tmp, out); fs.writeFileSync(out + ".json", JSON.stringify({ n, dur })); }
+        else alog("miniaturas: " + lastLine(r.err));
+      })().finally(() => thumbJobs.delete(out)));
+      await thumbJobs.get(out);
+    }
+    if (!fs.existsSync(out)) return null;
+    const meta = JSON.parse(fs.readFileSync(out + ".json", "utf8"));
+    return { url: "data:image/jpeg;base64," + fs.readFileSync(out).toString("base64"), n: meta.n, dur: meta.dur, w: 160, h: 90 };
+  } catch (e) { alog("miniaturas: " + e.message); return null; }
+});
+// vídeo que o app não consegue abrir (.mkv, .avi, .ts, codecs raros): vira um MP4 (H.264/AAC) numa pasta do app
+const convJobs = new Map();
+ipcMain.handle("media:convert", async (e, p) => {
+  if (!p || !fs.existsSync(p)) return { error: "arquivo não encontrado" };
+  const out = path.join(CONV(), fileKey(p) + ".mp4");
+  if (fs.existsSync(out)) return { path: out, cached: true };
+  if (!convJobs.has(out)) convJobs.set(out, (async () => {
+    fs.mkdirSync(CONV(), { recursive: true });
+    const info = await probeInfo(p), dur = info.duration || 0, tmp = out + ".tmp.mp4";
+    const send = pct => { try { if (!e.sender.isDestroyed()) e.sender.send("media:progress", { path: p, pct }); } catch (_) {} };
+    const go = vargs => new Promise(res => {
+      const args = ["-hide_banner", "-loglevel", "error", "-y", "-i", p, "-map", "0:v:0", "-map", "0:a:0?", ...vargs, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-progress", "pipe:1", "-nostats", tmp];
+      const pr = spawn(FFMPEG, args); let err = "";
+      pr.stdout.on("data", d => { const m = /out_time_ms=(\d+)/.exec(String(d)); if (m && dur) send(Math.min(99, Math.round(+m[1] / 1e6 / dur * 100))); });
+      pr.stderr.on("data", d => { err += d; }); pr.on("error", x => res({ code: -1, err: String(x) })); pr.on("close", code => res({ code, err }));
+    });
+    // H.264 só troca a embalagem (rápido); o resto é convertido com o codificador do Mac
+    let r = info.vcodec === "h264" ? await go(["-c:v", "copy"]) : { code: 1 };
+    if (r.code !== 0) r = await go(["-c:v", "h264_videotoolbox", "-b:v", "12M", "-allow_sw", "1", "-pix_fmt", "yuv420p"]);
+    if (r.code !== 0) r = await go(["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]);
+    if (r.code !== 0) { try { fs.unlinkSync(tmp); } catch (_) {} return { error: lastLine(r.err) || "não foi possível converter" }; }
+    fs.renameSync(tmp, out); send(100); alog(`convertido: ${path.basename(p)} → ${path.basename(out)}`);
+    return { path: out };
+  })().finally(() => convJobs.delete(out)));
+  return convJobs.get(out);
+});
 ipcMain.handle("live:clip", async (_, id, a, b, name) => {
   const L = lives.get(id); if (!L) return { error: "Gravação não encontrada." };
   const src = path.join(L.dir, "live.m3u8");
@@ -554,6 +612,9 @@ app.whenReady().then(() => {
     ] },
     { role: "windowMenu" },
     { role: "help", label: "Ajuda", submenu: [
+      { label: "Atalhos de teclado", accelerator: "CmdOrCtrl+/", click: (_, w) => w && w.webContents.executeJavaScript("window.__hrAtalhos && window.__hrAtalhos()", true).catch(() => {}) },
+      { label: "Mostrar as dicas de novo", click: (_, w) => w && w.webContents.executeJavaScript("window.__hrDicas && window.__hrDicas()", true).catch(() => {}) },
+      { type: "separator" },
       { label: "Verificar atualizações…", click: () => appUpdate(true) },
       { label: "Gerar relatório para suporte…", click: supportReport },
       { type: "separator" },

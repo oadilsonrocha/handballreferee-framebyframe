@@ -164,7 +164,7 @@ function renderEvents() {
   $("#evCount").textContent = p.lances.length ? `(${ls.length}${ls.length !== p.lances.length ? " de " + p.lances.length : ""})` : "";
   body.innerHTML = "";
   if (!ls.length) {
-    body.innerHTML = `<tr><td colspan="7" class="ev-empty">${p.lances.length ? "Nenhum evento com esses filtros." : "Nenhum evento ainda. Use o painel de lances à direita para marcar as decisões."}</td></tr>`;
+    body.innerHTML = `<tr><td colspan="7" class="ev-empty">${p.lances.length ? "Nenhum lance com esses filtros." : "Nenhum lance ainda. Use o painel de lances à direita para marcar as decisões."}</td></tr>`;
     return;
   }
   for (const l of ls) {
@@ -175,7 +175,7 @@ function renderEvents() {
     tr.children[3].textContent = refLabel(p, l) || "—";
     tr.children[4].textContent = l.team ? teamName(p, l.team) : "—";
     tr.children[5].textContent = l.note || "";
-    const x = mk("button", "mini"); x.textContent = "×"; x.title = "Excluir evento"; x.setAttribute("aria-label", "Excluir evento " + l.decision);
+    const x = mk("button", "mini"); x.textContent = "×"; x.title = "Excluir lance"; x.setAttribute("aria-label", "Excluir lance " + l.decision);
     x.addEventListener("click", e => { e.stopPropagation(); p.lances = p.lances.filter(y => y !== l); if (LF.editing === l) { LF.editing = null; resetLanceForm(); } markDirty(p); renderLances(); renderMarks(); });
     tr.children[6].appendChild(x);
     tr.addEventListener("click", () => { p.pause(); if (linkedOn()) other().pause(); seekAll(p.progAt(l.t)); editLance(l); renderLances(); });
@@ -461,8 +461,8 @@ document.addEventListener("keydown", e => {
     const p = act(); if (!p.media || p.sample) return;
     e.preventDefault(); if (p.playing) togglePlay();
     const before = p.splits.length; lySplitAt(p.T);
-    if (p.splits.length === before && !/^<b>Cortar:/.test($("#hint").innerHTML)) $("#hint").innerHTML = "<b>Cortar:</b> já existe um corte aqui ou a agulha está na ponta do vídeo.";
-    else if (p.splits.length > before) $("#hint").innerHTML = `<b>Cortado na agulha (${fmtTime(p.splits.find(x => Math.abs(x - (Math.round(srcAtSeq(p.seq(), p.T) * p.fps) / p.fps)) < 1e-6) ?? 0)}):</b> selecione a parte que quer tirar e tecle Delete ou toque em “Excluir parte”.`;
+    if (p.splits.length === before && !/^<b>Dividir:/.test($("#hint").innerHTML)) $("#hint").innerHTML = "<b>Dividir:</b> já existe uma divisão aqui ou a agulha está na ponta do vídeo.";
+    else if (p.splits.length > before) $("#hint").innerHTML = `<b>Dividido na agulha (${fmtTime(p.splits.find(x => Math.abs(x - (Math.round(srcAtSeq(p.seq(), p.T) * p.fps) / p.fps)) < 1e-6) ?? 0)}):</b> selecione a parte que quer tirar e tecle Delete ou toque em “Excluir parte”.`;
   }
   else if ((k === "Delete" || k === "Backspace") && LY.vsel && LY.open && !act().sel && !act().selLance) { e.preventDefault(); lyDeletePart(); }
   else if (k === "Delete" || k === "Backspace") { e.preventDefault(); const p = act(); if (p.sel && S.tool === "select") { const a = p.sel; p.sel = null; p.remove(a); } else undo(); }

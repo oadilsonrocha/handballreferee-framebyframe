@@ -1,0 +1,66 @@
+/* Edição do app de Mac (1.4): a tela cabe na janela, vídeo grande, linha do tempo à vista, painel em abas */
+.app[data-mac][data-ws="edit"]{height:100vh!important;min-height:0!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;gap:8px;padding:8px 10px}
+.app[data-mac][data-ws="edit"].tray-off{grid-template-rows:auto minmax(0,1fr) auto!important;grid-template-areas:"top top top" "tools stage side" "tools trans side"!important}
+.app[data-mac].tray-off .tray{display:none!important}
+.app[data-mac] .top{min-height:0;padding:2px 4px}
+.app[data-mac] .top .brand img,.app[data-mac] .top .brand svg{width:30px;height:30px}
+.ed-trayb span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+/* transporte compacto; a altura que sobra vai para o vídeo */
+.app[data-mac][data-ws="edit"] .transport{max-height:none!important;overflow:visible!important;padding:6px 10px 8px;gap:4px}
+.app[data-mac][data-ws="edit"] .hintrow{min-height:0}
+.app[data-mac][data-ws="edit"] .hintrow:not(:has(#zoneInfo:not(:empty))){display:none}
+/* divisória entre vídeo e linha do tempo */
+.ed-split{height:9px;margin:0 -10px -4px;cursor:ns-resize;position:relative;flex:0 0 auto}
+.ed-split::after{content:"";position:absolute;left:50%;top:3px;width:46px;height:3px;margin-left:-23px;border-radius:2px;background:var(--line);transition:background .15s}
+.ed-split:hover::after{background:var(--accent)}
+.app[data-mac] .btabs{margin-top:0}
+.app[data-mac] .ly-scroll{max-height:none!important;height:var(--dock-h,230px)}
+.app[data-mac] .ev-scroll{max-height:none!important;height:calc(var(--dock-h,230px) - 6px)}
+.app[data-mac].dock-off .ly-scroll,.app[data-mac].dock-off .ev-scroll,.app[data-mac].dock-off .ly-bar,.app[data-mac].dock-off .ev-bar{display:none}
+.app[data-mac] .ly-help{display:none}
+/* painel lateral em abas */
+.ed-stabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ed-stabs button{border:0;background:transparent;color:var(--muted);font:600 12.5px/1 var(--f-body);padding:9px 4px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.ed-stabs button:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
+.ed-stabs button[aria-selected="true"]{color:var(--accent-ink,#1b1306);background:var(--accent)}
+.app[data-mac][data-ws="edit"] .side>.sec{display:none!important}
+.app[data-mac][data-ws="edit"] .side[data-tab="lances"]>.sec[data-tab="lances"],
+.app[data-mac][data-ws="edit"] .side[data-tab="jogo"]>.sec[data-tab="jogo"],
+.app[data-mac][data-ws="edit"] .side[data-tab="relatorio"]>.sec[data-tab="relatorio"],
+.app[data-mac][data-ws="edit"] .side[data-tab="mais"]>.sec[data-tab="mais"]{display:block!important}
+.app[data-mac][data-ws="edit"] .side>.nv-game,.app[data-mac][data-ws="edit"] .side>.nv-more{display:none!important}
+.app[data-mac][data-ws="edit"] .side{contain:none}
+/* tela cheia de análise */
+.app[data-mac].focus{padding:0}
+/* nome da ferramenta ao lado do ícone */
+#tools [data-tool]{position:relative}
+#tools [data-tool][data-label]:hover::after{content:attr(data-label);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);z-index:60;white-space:nowrap;padding:5px 9px;border-radius:7px;background:#05080b;color:#f1efe8;border:1px solid var(--line);font:600 12px/1 var(--f-body);pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+/* folha de atalhos */
+.ks-card{width:min(860px,96vw)}
+.ks-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.ks-cols{grid-template-columns:1fr}}
+.ks-cols h4{margin:0 0 6px;font:700 12px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ks-list{display:flex;flex-direction:column;gap:2px}
+.ks-row{display:grid;grid-template-columns:132px 1fr;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:13px}
+.ks-key{display:flex;align-items:center;gap:6px;min-height:28px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left}
+.ks-key kbd{font:600 12px/1 var(--f-mono);padding:5px 7px;border-radius:6px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.ks-key small{font-size:11px;color:var(--muted)}
+.ks-key.edit{cursor:pointer}
+.ks-key.edit kbd{border-color:var(--accent);color:var(--accent)}
+.ks-key.edit:hover kbd{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.ks-key.wait kbd{animation:ksb .8s infinite alternate}
+@keyframes ksb{to{background:color-mix(in srgb,var(--accent) 30%,transparent)}}
+/* dicas que podem ser escondidas */
+p.dica{position:relative;padding-right:22px}
+.dica-x{position:absolute;right:0;top:-2px;border:0;background:none;color:var(--muted);font-size:15px;line-height:1;padding:2px 4px;cursor:pointer;border-radius:4px}
+.dica-x:hover{color:var(--text);background:color-mix(in srgb,var(--text) 8%,transparent)}
+/* tira de quadros na faixa Vídeo e prévia sobre a barra */
+.app[data-mac] .ly-vt{height:48px}
+.ly-vb.film{padding:0}
+.ly-vb.film>.ly-film{position:absolute;inset:0;width:100%;height:100%;opacity:.85;pointer-events:none;border-radius:3px}
+.ly-vb.film>span{position:relative;z-index:1;margin-left:6px;padding:1px 6px;border-radius:4px;background:rgba(10,14,18,.72);line-height:18px;display:inline-block;margin-top:12px}
+.ly-vb.film>i{z-index:2}
+.th-tip{position:fixed;z-index:80;width:196px;padding:2px;border-radius:8px;background:#05080b;border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.5);pointer-events:none}
+.th-tip canvas{display:block;width:192px;height:108px;border-radius:6px}
+.th-tip span{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font:600 11px/1 var(--f-mono);padding:3px 6px;border-radius:4px;background:rgba(5,8,11,.85);color:#f1efe8}
+#bRev.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}

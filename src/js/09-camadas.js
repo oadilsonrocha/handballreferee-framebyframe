@@ -246,7 +246,7 @@ function lyVEnd() {
 }
 function lySplitAt(T) {
   const p = act(), sq = p.seq(), pc = sq.pieces[pieceIdx(sq, T)];
-  if (!pc || pc.type !== "play") { $("#hint").innerHTML = "<b>Cortar:</b> clique numa parte em que o vídeo anda (não dentro de um congelamento)."; return; }
+  if (!pc || pc.type !== "play") { $("#hint").innerHTML = "<b>Dividir:</b> clique numa parte em que o vídeo anda (não dentro de um congelamento)."; return; }
   const src = Math.round(srcAtSeq(sq, T) * p.fps) / p.fps;
   if (src - pc.s0 < 1 / p.fps || pc.s1 - src < 1 / p.fps || p.splits.some(x => Math.abs(x - src) < 0.5 / p.fps)) return;
   p.splits.push(src); p.splits.sort((a, b) => a - b);
@@ -501,7 +501,7 @@ $("#bLayers").addEventListener("click", () => {
 function setRazor(on) {
   LY.razor = on; const b = $("#lyRazor"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
   if (LY.vt) LY.vt.classList.toggle("razor", on);
-  $("#hint").innerHTML = on ? "<b>Tesoura ligada:</b> clique na faixa Vídeo onde quer dividir. Depois desligue a tesoura, selecione a parte e exclua." : "<b>Tesoura desligada.</b>";
+  $("#hint").innerHTML = on ? "<b>Dividir ligado:</b> clique na faixa Vídeo onde quer dividir. Depois desligue, selecione a parte e exclua." : "<b>Dividir desligado.</b>";
 }
 $("#lyRazor").addEventListener("click", () => setRazor(!LY.razor));
 $("#lyDelPart").addEventListener("click", lyDeletePart);

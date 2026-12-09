@@ -174,7 +174,7 @@ td:first-child{white-space:nowrap}
         <li>O app abre no <span class="ui">Início</span>. Toque em <span class="ui y">Abrir vídeo</span> e escolha o vídeo do jogo (ou arraste o arquivo para o cartão). O app vai sozinho para a aba <span class="ui">Edição</span>.</li>
         <li>No quadro <b>Jogo</b> (à direita), escreva os nomes das equipes e dos árbitros.</li>
         <li>Toque em <span class="ui y">▶</span> e pare (<kbd>Espaço</kbd>) no momento de uma decisão. Use <kbd>←</kbd> e <kbd>→</kbd> para achar o quadro exato.</li>
-        <li>No <b>Painel de lances</b>, toque na decisão (os <b>Mais usados</b> ficam no topo; os outros estão em <span class="ui">Todos os tipos de lance</span> ou na busca) e depois na avaliação (<span class="ui">Correta</span>, <span class="ui">Incorreta</span>…). Pronto: o lance aparece na lista de Eventos e uma caixa surge sobre o vídeo.</li>
+        <li>No <b>Painel de lances</b>, toque na decisão (os <b>Mais usados</b> ficam no topo; os outros estão em <span class="ui">Todos os tipos de lance</span> ou na busca) e depois na avaliação (<span class="ui">Correta</span>, <span class="ui">Incorreta</span>…). Pronto: o lance aparece na aba Lances e uma caixa surge sobre o vídeo.</li>
         <li>Repita para os outros lances. No fim, dê um nome à análise e toque em <span class="ui y">Salvar análise</span>.</li>
         <li>Para mostrar à dupla, vá em <span class="ui">Apresentar</span> e toque em <span class="ui y">Reproduzir sequência</span>, ou toque em <span class="ui">Exportar</span> para gerar um vídeo.</li>
       </ol>
@@ -196,18 +196,20 @@ td:first-child{white-space:nowrap}
         <div class="m-tools">Ferra­men­tas</div>
         <div class="m-video">Player 16:9 ou 9:16</div>
         <div class="m-side">Jogo, lances, relatório e opções</div>
-        <div>Linha do tempo, controles, Eventos e Camadas</div>
+        <div>Controles e, embaixo, Linha do tempo e Lances</div>
         <div class="m-tray">Bandeja de vídeos</div>
       </div>
       <ul class="dot">
-        <li><b>Esquerda:</b> ferramentas de desenho e medição, só com o ícone (pare o mouse sobre ele para ver o nome), cores, espessura e opacidade.</li>
+        <li><b>Esquerda:</b> ferramentas de desenho e medição, só com o ícone: pare o mouse sobre ele para ver o nome. Nas 2 primeiras vezes que você escolhe uma ferramenta, o app mostra como usar. Ao selecionar um desenho, aparece ao lado dele um menu com cores, espessura, duplicar e apagar.</li>
         <li><b>Controles:</b> <span class="ui">Lento</span> e <span class="ui">Repetir</span> só aparecem quando há um trecho marcado (<kbd>I</kbd> e <kbd>O</kbd>) ou quando a agulha está sobre uma camada. Zoom e Congelar ficam sempre à mão.</li>
         <li><b>Centro:</b> o player, sempre em 16:9 ou 9:16, com a linha do tempo e os controles logo abaixo.</li>
-        <li><b>Embaixo do player:</b> duas abas, <span class="ui">Eventos</span> (lista de lances) e <span class="ui">Camadas</span> (faixas de tempo de cada objeto).</li>
-        <li><b>Direita:</b> dados do jogo, painel de lances, relatório, trechos, análise, calibração e opções.</li>
-        <li><b>Bandeja:</b> faixa no rodapé onde você carrega vários vídeos de uma vez. Um toque seleciona o vídeo e mostra os botões <span class="ui">Adicionar</span> e <span class="ui">Excluir</span>.</li>
+        <li><b>Embaixo do player:</b> a <span class="ui">Linha do tempo</span>, sempre à vista, com a tira de quadros do vídeo, a forma de onda do áudio e uma faixa para cada lance, desenho, câmera lenta e zoom; e a aba <span class="ui">Lances</span>, com a tabela. Arraste a divisória entre o vídeo e a linha do tempo para dar mais espaço a um ou ao outro; dois cliques nela escondem ou mostram a linha do tempo.</li>
+        <li><b>Prévia:</b> pare o mouse sobre a barra de posição para ver a miniatura daquele momento.</li>
+        <li><b>Direita:</b> quatro abas: <span class="ui">Lances</span> (painel de lances), <span class="ui">Jogo</span> (equipes, árbitros e salvar a análise), <span class="ui">Relatório</span> e <span class="ui">Vídeo e mais</span> (trechos lentos, zoom, calibração, anotações e exibição). Ao marcar um lance, a aba Lances abre sozinha.</li>
+        <li><b>Bandeja:</b> fica recolhida; o botão <span class="ui">Bandeja</span> no topo mostra quantos vídeos há nela e abre a faixa. Um toque seleciona o vídeo e mostra os botões <span class="ui">Adicionar</span> e <span class="ui">Excluir</span>.</li>
+        <li>A tela inteira cabe na janela, sem rolar a página. Textos de explicação têm um <b>×</b> para esconder; o menu <b>Ajuda › Mostrar as dicas de novo</b> traz de volta.</li>
       </ul>
-      <h3>Interface nova (para testar)</h3>
+      <h3>Interface nova (padrão no app de Mac)</h3>
       <p>No menu <span class="ui">⋯</span>, <span class="ui">Usar a interface nova</span> liga uma versão mais limpa da Edição; <span class="ui">Voltar à interface clássica</span> desfaz. O app lembra a escolha. Na interface nova:</p>
       <ul class="dot">
         <li>O painel da direita mostra só os lances. Os dados do jogo viram uma linha no topo (o <b>✎</b> abre os campos) e o resto fica em <span class="ui">Relatório, análise e mais</span>.</li>
@@ -238,7 +240,7 @@ td:first-child{white-space:nowrap}
       <p>Para analisar o jogo inteiro numa só análise (1º e 2º tempo, ou vários trechos gravados separados), junte os vídeos numa sequência:</p>
       <ol class="steps">
         <li>Abra o primeiro vídeo normalmente.</li>
-        <li>Toque em <span class="ui y">+ Adicionar vídeo à sequência</span> (seção Vídeo, à direita) ou em <span class="ui">+ Vídeo</span> na barra das Camadas, e escolha um ou mais arquivos. Também dá para arrastar os arquivos para a faixa Vídeo, ou usar <span class="ui">+ Sequência</span> no cartão da Biblioteca.</li>
+        <li>Toque em <span class="ui y">+ Adicionar vídeo à sequência</span> (seção Vídeo, à direita) ou em <span class="ui">+ Vídeo</span> na barra da Linha do tempo, e escolha um ou mais arquivos. Também dá para arrastar os arquivos para a faixa Vídeo, ou usar <span class="ui">+ Sequência</span> no cartão da Biblioteca.</li>
         <li>Os vídeos entram no fim, na ordem escolhida, e a faixa Vídeo mostra cada um como <b>V1</b>, <b>V2</b>…</li>
       </ol>
       <p>A reprodução passa de um vídeo para o outro sem parar, e todas as ferramentas valem para a sequência inteira: lances, desenhos, câmera lenta, zoom, congelamentos, repetições, cortes, Apresentar e exportação. A minutagem dos lances mostra o vídeo e o tempo dentro dele (por exemplo, "V2 00:12,300"), inclusive na caixa e na planilha.</p>
@@ -259,7 +261,7 @@ td:first-child{white-space:nowrap}
       <ol class="steps">
         <li>Toque em <span class="ui">+ Vídeos</span> na bandeja e escolha vários arquivos de uma vez, ou arraste os arquivos para cima da bandeja. Eles ficam na bandeja e ainda não entram na linha do tempo.</li>
         <li>Toque num vídeo da bandeja para <b>selecioná-lo</b>: ao lado dele aparecem <span class="ui y">Adicionar</span> (coloca no fim da linha do tempo) e <span class="ui">Excluir</span> (tira da bandeja; o que já está na linha do tempo continua). Toque de novo no vídeo para desmarcar. Dois toques seguidos adicionam direto.</li>
-        <li>Para escolher a posição, arraste o vídeo da bandeja até a faixa <b>Vídeo</b> em Camadas e solte entre os vídeos onde ele deve entrar.</li>
+        <li>Para escolher a posição, arraste o vídeo da bandeja até a faixa <b>Vídeo</b> na Linha do tempo e solte entre os vídeos onde ele deve entrar.</li>
       </ol>
       <ul class="dot">
         <li>O número ao lado do nome (<b>1×</b>, <b>2×</b>…) mostra quantas vezes aquele vídeo já está na linha do tempo. O mesmo vídeo pode entrar várias vezes.</li>
@@ -358,7 +360,7 @@ td:first-child{white-space:nowrap}
         <li>Toque em <span class="ui">◆</span> no grupo Zoom. O zoom vai do ponto anterior até este com transição suave. Repita para quantos pontos quiser.</li>
       </ol>
       <ul class="dot">
-        <li>Os pontos aparecem como losangos brancos na faixa do zoom, em Camadas. Clique num losango para ir até ele; arraste para mudar o tempo.</li>
+        <li>Os pontos aparecem como losangos brancos na faixa do zoom, na Linha do tempo. Clique num losango para ir até ele; arraste para mudar o tempo.</li>
         <li>Com a agulha num ponto (o botão <span class="ui">◆</span> fica roxo), mexer no zoom ou arrastar o vídeo ajusta aquele ponto; tocar em <span class="ui">◆</span> de novo apaga o ponto.</li>
         <li>Mover a faixa do zoom leva os pontos junto. Os pontos valem no player, na apresentação e na exportação.</li>
       </ul>
@@ -373,7 +375,7 @@ td:first-child{white-space:nowrap}
         <li>No grupo <b><span class="sw" style="background:var(--freeze)"></span>Congelar</b>, escolha o tempo (1, 2, 3 ou 5 s).</li>
         <li>Toque em <span class="ui">✓</span> no grupo Congelar.</li>
       </ol>
-      <p>O congelamento entra de verdade na sequência: a faixa <b>Vídeo</b>, em Camadas, ganha um bloco laranja "Congelado 2,0 s", e tudo o que vem depois anda para a direita. Na reprodução, a imagem fica parada nesse tempo, com o aviso "CONGELADO", e depois o vídeo continua.</p>
+      <p>O congelamento entra de verdade na sequência: a faixa <b>Vídeo</b>, na Linha do tempo, ganha um bloco laranja "Congelado 2,0 s", e tudo o que vem depois anda para a direita. Na reprodução, a imagem fica parada nesse tempo, com o aviso "CONGELADO", e depois o vídeo continua.</p>
       <ul class="dot">
         <li><b>Mudar o tempo:</b> arraste a ponta direita do bloco laranja.</li>
         <li><b>Remover:</b> selecione o bloco e tecle <kbd>Delete</kbd> (ou toque em <span class="ui">Excluir parte</span>).</li>
@@ -399,7 +401,7 @@ td:first-child{white-space:nowrap}
     <!-- 9 -->
     <section class="ch" id="corte" data-title="Cortar o vídeo e quadro">
       <div class="ch-head"><span class="ch-num">09</span><h2 class="t">Cortar o vídeo e quadro</h2></div>
-      <p>Os cortes são feitos na faixa <b>Vídeo</b>, a primeira linha do painel <span class="ui">Camadas</span>, embaixo do player.</p>
+      <p>Os cortes são feitos na faixa <b>Vídeo</b>, a primeira linha do painel <span class="ui">Linha do tempo</span>, embaixo do player.</p>
       <h3>Cortar o início e o fim</h3>
       <ul class="dot">
         <li>Arraste a <b>alça amarela da ponta esquerda</b> da faixa Vídeo para a direita: o começo do vídeo é cortado.</li>
@@ -410,9 +412,9 @@ td:first-child{white-space:nowrap}
       <h3>Cortar no meio e excluir uma parte</h3>
       <ol class="steps">
         <li><b>Mais rápido:</b> pare a agulha no quadro onde quer cortar e tecle <kbd>C</kbd>. O vídeo é dividido ali mesmo (se estiver tocando, ele pausa antes).</li>
-        <li>Ou toque em <span class="ui">Cortar</span> (tesoura) na barra das Camadas, ou tecle <kbd>Shift</kbd>+<kbd>C</kbd>, e clique na faixa Vídeo onde quer dividir.</li>
+        <li>Ou toque em <span class="ui">Dividir</span> (tesoura) na barra da Linha do tempo, ou tecle <kbd>Shift</kbd>+<kbd>C</kbd>, e clique na faixa Vídeo onde quer dividir.</li>
         <li>Clique na faixa Vídeo no começo da parte que quer tirar, e de novo no fim. Aparecem linhas tracejadas, e a faixa fica dividida em blocos.</li>
-        <li>Desligue a tesoura (toque em <span class="ui">Cortar</span> de novo ou tecle <kbd>Shift</kbd>+<kbd>C</kbd>).</li>
+        <li>Desligue a tesoura (toque em <span class="ui">Dividir</span> de novo ou tecle <kbd>Shift</kbd>+<kbd>C</kbd>).</li>
         <li>Clique no bloco do meio para selecioná-lo e tecle <kbd>Delete</kbd> (ou toque em <span class="ui">Excluir parte</span>).</li>
       </ol>
       <p>A parte some da sequência e o resto se junta. Desenhos, caixas e zooms que estavam depois dela andam junto com o vídeo, sem perder o lugar. <span class="ui">Restaurar cortes</span> devolve todas as partes cortadas.</p>
@@ -457,7 +459,7 @@ td:first-child{white-space:nowrap}
       <h3>Por quanto tempo o desenho aparece</h3>
       <p>Cada objeto aparece a partir do quadro em que foi desenhado, pela <b>Duração de novos objetos</b> (seção Exibição: 0,5 s a "até o fim do vídeo"). Para mudar depois, ajuste a faixa dele nas Camadas.</p>
           <h3>Desfoque</h3>
-      <p>A ferramenta <span class="ui">Desfoque</span> borra uma área retangular do vídeo, por exemplo, o rosto de um atleta menor de idade ou uma placa. Arraste sobre a área. No menu abaixo das cores, escolha <b>Desfoque</b> (borrado suave) ou <b>Pixelado</b> (quadradinhos); com a área selecionada, o menu muda aquela área. Como os outros desenhos, ela tem início e fim na sua faixa em Camadas e pode ser movida e redimensionada. Na tela de edição aparece um contorno tracejado para você saber onde está; na exportação, o desfoque sempre entra (mesmo com "Desenhos" desmarcado) e sem contorno.</p>
+      <p>A ferramenta <span class="ui">Desfoque</span> borra uma área retangular do vídeo, por exemplo, o rosto de um atleta menor de idade ou uma placa. Arraste sobre a área. No menu abaixo das cores, escolha <b>Desfoque</b> (borrado suave) ou <b>Pixelado</b> (quadradinhos); com a área selecionada, o menu muda aquela área. Como os outros desenhos, ela tem início e fim na sua faixa na Linha do tempo e pode ser movida e redimensionada. Na tela de edição aparece um contorno tracejado para você saber onde está; na exportação, o desfoque sempre entra (mesmo com "Desenhos" desmarcado) e sem contorno.</p>
 </section>
 
     <!-- 11 -->
@@ -496,7 +498,7 @@ td:first-child{white-space:nowrap}
         <li><b>Etapa 1 · decisão:</b> toque no botão da decisão. No topo ficam os <b>Mais usados</b> (os seis tipos que você mais marca); a lista completa abre em <span class="ui">Todos os tipos de lance</span>. Para achar rápido, escreva no campo <span class="ui">Buscar tipo de lance</span> (sem se preocupar com acentos) e tecle <kbd>Enter</kbd> para marcar o primeiro resultado; <kbd>Esc</kbd> limpa a busca. As decisões estão agrupadas em <b>Tiros</b>, <b>Faltas e violações</b>, <b>Sanções</b> e <b>Outros</b>, e as teclas <kbd>1</kbd> a <kbd>9</kbd> e <kbd>0</kbd> escolhem as dez primeiras (o número aparece no botão). O momento do lance fica guardado nesse quadro, mesmo que o vídeo ande depois.</li>
         <li><b>Etapa 2 · avaliação:</b> as outras decisões somem e o painel mostra só a escolhida, em destaque (<span class="ui">Trocar</span> volta à lista para escolher outra, mantendo o momento do lance), e os botões <b style="color:var(--ok)">Correta</b>, <b style="color:var(--bad)">Incorreta</b>, <b style="color:var(--doubt)">Discutível</b> e <b style="color:var(--miss)">Não marcada</b> (quando o árbitro deixou de marcar algo). Tocar na avaliação marca o lance e o painel volta para a etapa 1.</li>
       </ol>
-      <p><b>Lance que não está na lista:</b> toque em <span class="ui">Outro</span> e digite o nome no campo <span class="ui">Nome do lance</span>; é esse nome que aparece na caixa sobre o vídeo, na lista de Eventos e no relatório. Ao marcar, o nome vira uma opção fixa do painel, no grupo <b>Outros</b> (com borda tracejada). </p>
+      <p><b>Lance que não está na lista:</b> toque em <span class="ui">Outro</span> e digite o nome no campo <span class="ui">Nome do lance</span>; é esse nome que aparece na caixa sobre o vídeo, na aba Lances e no relatório. Ao marcar, o nome vira uma opção fixa do painel, no grupo <b>Outros</b> (com borda tracejada). </p>
       <p><b>Organizar o painel do seu jeito:</b></p>
       <ul class="dot">
         <li><b>Editar painel:</b> toque em <span class="ui">✎ Editar painel</span>, acima das decisões. Só nesse modo aparecem os ícones de renomear (amarelo) e excluir (vermelho) e dá para arrastar; tocar numa decisão não marca lance. Ao terminar, toque em <span class="ui y">✓ Concluir</span>.</li>
@@ -507,7 +509,7 @@ td:first-child{white-space:nowrap}
         <li>A organização fica guardada neste navegador.</li>
       </ul>
       <p>Na etapa 2, os botões <span class="ui">Árbitro Central</span> e <span class="ui">Árbitro de Gol</span> ficam à vista, logo acima da avaliação (toque de novo para desmarcar). Antes de tocar na avaliação, abra <span class="ui">Árbitro, equipe, observação e caixa</span> se quiser escolher o árbitro, a equipe, o posicionamento, escrever uma observação ou mudar quanto tempo a caixa fica visível. <span class="ui">← Voltar</span> ou <kbd>Esc</kbd> desistem sem marcar.</p>
-      <p>Para <b>editar</b> um lance, toque nele na lista de Eventos, na caixa sobre o vídeo ou na faixa dele em Camadas. O painel abre na etapa 2 com os dados do lance: toque numa avaliação para salvar na hora, ou mude os outros campos e toque em <span class="ui y">Salvar alterações</span>.</p>
+      <p>Para <b>editar</b> um lance, toque nele na aba Lances, na caixa sobre o vídeo ou na faixa dele na Linha do tempo. O painel abre na etapa 2 com os dados do lance: toque numa avaliação para salvar na hora, ou mude os outros campos e toque em <span class="ui y">Salvar alterações</span>.</p>
       <h3>Caixas dos lances</h3>
       <p>Cada lance mostra uma caixa sobre o vídeo, com a decisão, a avaliação, o árbitro, a equipe e a observação.</p>
       <ul class="dot">
@@ -515,16 +517,16 @@ td:first-child{white-space:nowrap}
         <li><b>Minutagem na caixa:</b> mostra ou esconde o tempo do lance dentro da caixa.</li>
         <li><b>Mover:</b> com a ferramenta Mover, arraste a caixa para qualquer lugar do vídeo.</li>
         <li><b>Tamanho:</b> selecione a caixa e arraste o quadradinho laranja do canto.</li>
-        <li><b>Duração:</b> cada caixa ganha uma faixa própria em <span class="ui">Camadas</span> ("Caixa · Tiro de 7 metros (correta)"), logo abaixo da faixa Vídeo. Arraste a ponta direita para estender ou encurtar, a esquerda para mudar quando ela aparece, ou o meio para mover. A caixa também aparece como uma linha colorida embaixo da linha do tempo.</li>
+        <li><b>Duração:</b> cada caixa ganha uma faixa própria em <span class="ui">Linha do tempo</span> ("Caixa · Tiro de 7 metros (correta)"), logo abaixo da faixa Vídeo. Arraste a ponta direita para estender ou encurtar, a esquerda para mudar quando ela aparece, ou o meio para mover. A caixa também aparece como uma linha colorida embaixo da linha do tempo.</li>
       </ul>
       <p>Para esconder todas as caixas, desmarque <b>Mostrar faixa do lance sobre o vídeo</b> em Exibição.</p>
     </section>
 
     <!-- 14 -->
-    <section class="ch" id="eventos" data-title="Eventos e relatório">
-      <div class="ch-head"><span class="ch-num">14</span><h2 class="t">Eventos e relatório</h2></div>
+    <section class="ch" id="eventos" data-title="Lances e relatório">
+      <div class="ch-head"><span class="ch-num">14</span><h2 class="t">Lances e relatório</h2></div>
       <h3>Lista de eventos</h3>
-      <p>Na aba <span class="ui">Eventos</span>, embaixo do player, ficam todos os lances numa tabela com tempo, decisão, avaliação, árbitro, equipe e observação.</p>
+      <p>Na aba <span class="ui">Lances</span>, embaixo do player, ficam todos os lances numa tabela com tempo, decisão, avaliação, árbitro, equipe e observação.</p>
       <ul class="dot">
         <li>Toque numa linha para ir até o lance e editá-lo.</li>
         <li>Filtre por <b>decisão</b>, <b>avaliação</b> (incluindo "Para revisar", que junta tudo que não está correto) e <b>árbitro</b>.</li>
@@ -539,7 +541,7 @@ td:first-child{white-space:nowrap}
     <!-- 15 -->
     <section class="ch" id="camadas" data-title="Camadas e ímã">
       <div class="ch-head"><span class="ch-num">15</span><h2 class="t">Camadas e ímã</h2></div>
-      <p>A aba <span class="ui">Camadas</span> funciona como num editor de vídeo.</p>
+      <p>A aba <span class="ui">Linha do tempo</span> funciona como num editor de vídeo.</p>
       <h3>Faixa Vídeo</h3>
       <p>A primeira linha mostra a sequência montada, em blocos:</p>
       <div class="grid2">
@@ -559,7 +561,7 @@ td:first-child{white-space:nowrap}
         <li><b>Faixa Áudio e apitos:</b> logo abaixo da faixa Vídeo aparece o volume do som. O app procura os <b>apitos</b> (som agudo e forte, com a energia concentrada entre 2 e 4,5 kHz) e marca cada um em laranja, com um triângulo no topo; ao lado do nome aparece quantos foram encontrados. Clique num apito para ir até ele (a agulha para um pouco antes), ou use <b>◀ ▶</b> na faixa, ou as teclas <kbd>[</kbd> e <kbd>]</kbd>. Gritos e barulho da torcida não contam como apito. A análise roda sozinha ao abrir o vídeo e mostra a porcentagem enquanto trabalha.</li>
         <li><b>Copiar, recortar e colar trechos:</b> veja a seção abaixo.</li>
         <li><b>Tamanho real:</b> a faixa tem exatamente a duração do objeto. Em objetos muito curtos, as alças ficam do lado de fora para continuar fáceis de pegar.</li>
-        <li><b>Nome da faixa:</b> seleciona o objeto, e a faixa selecionada fica destacada (inclusive caixas, câmera lenta e zoom). <b>×</b> exclui. No caso da caixa de um lance, o × exclui o lance inteiro, que também sai da lista de Eventos; numa cópia de repetição, exclui só aquela cópia. Nas camadas de zoom, <b>▲ ▼</b> mudam a ordem.</li>
+        <li><b>Nome da faixa:</b> seleciona o objeto, e a faixa selecionada fica destacada (inclusive caixas, câmera lenta e zoom). <b>×</b> exclui. No caso da caixa de um lance, o × exclui o lance inteiro, que também sai da aba Lances; numa cópia de repetição, exclui só aquela cópia. Nas camadas de zoom, <b>▲ ▼</b> mudam a ordem.</li>
         <li><b>Câmera lenta com congelamento no meio:</b> a faixa cobre o trecho lento inteiro, incluindo o tempo congelado. Se o trecho lento está dentro de uma repetição, cada passagem ganha a sua faixa.</li>
         <li><b>Trecho marcado:</b> o trecho de Início e Fim aparece em amarelo claro na régua, igual à linha do tempo de cima.</li>
         <li><b>Zoom da linha do tempo:</b> o controle deslizante acima e à direita das faixas aproxima ou afasta a régua, do vídeo inteiro até 1 s visível; as lupas <b>−</b> e <b>+</b> dobram ou dividem o trecho visível, e <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + rolagem sobre as faixas faz o mesmo. Ao lado aparece quanto tempo está visível ("8,5 s" ou "Inteiro"). Com zoom, a régua acompanha a agulha. A régua usa sempre o mesmo formato de tempo (00:05 ou, com mais zoom, 00:05,5).</li>
@@ -568,7 +570,7 @@ td:first-child{white-space:nowrap}
       <h3>Copiar, recortar e colar trechos do vídeo</h3>
       <p>Na barra das Camadas, depois de <span class="ui">Excluir parte</span>, ficam três ícones: <span class="ui">Copiar</span>, <span class="ui">Recortar</span> (tesoura) e <span class="ui">Colar</span>.</p>
       <ol class="steps">
-        <li>Escolha o trecho: clique numa parte da faixa <b>Vídeo</b> (use a tesoura <span class="ui">Cortar</span> antes para dividir onde quiser) ou marque Início e Fim.</li>
+        <li>Escolha o trecho: clique numa parte da faixa <b>Vídeo</b> (use a tesoura <span class="ui">Dividir</span> antes para dividir onde quiser) ou marque Início e Fim.</li>
         <li><b>Copiar</b> (<kbd>⌘</kbd>+<kbd>C</kbd> ou <kbd>Ctrl</kbd>+<kbd>C</kbd>) guarda o trecho. <b>Recortar</b> (<kbd>⌘</kbd>+<kbd>X</kbd>) guarda e tira o trecho da sequência.</li>
         <li>Ponha a agulha onde o trecho deve entrar e toque em <b>Colar</b> (<kbd>⌘</kbd>+<kbd>V</kbd>).</li>
       </ol>
@@ -605,7 +607,7 @@ td:first-child{white-space:nowrap}
         <li>Com <b>Avançar sozinho</b>, a sequência passa de um lance para o outro sem precisar tocar.</li>
         <li><span class="ui">Anterior</span>, <span class="ui y">Reproduzir sequência</span> e <span class="ui">Próximo</span> controlam a apresentação. Toque num lance da lista para ir direto a ele.</li>
       </ul>
-      <p>A sequência usa os filtros da lista de Eventos. Por exemplo: filtre "Para revisar" para mostrar só os lances que precisam de conversa.</p>
+      <p>A sequência usa os filtros da aba Lances. Por exemplo: filtre "Para revisar" para mostrar só os lances que precisam de conversa.</p>
     </section>
 
     <!-- 18 -->
@@ -710,6 +712,8 @@ td:first-child{white-space:nowrap}
 
     <section class="ch" id="atalhos" data-title="Atalhos de teclado">
       <div class="ch-head"><span class="ch-num">22</span><h2 class="t">Atalhos de teclado</h2></div>
+      <p>Tecle <kbd>?</kbd> (ou use o menu <b>Ajuda › Atalhos de teclado</b>) para ver a folha de atalhos de cada janela. Na folha, toque numa tecla em destaque e tecle outra para trocar: a nova passa a valer em todas as janelas, e a tecla padrão continua funcionando. <span class="ui">Voltar às teclas padrão</span> desfaz as trocas.</p>
+      <p><kbd>Shift</kbd>+<kbd>Espaço</kbd> (ou o botão ◀ ao lado do Play) toca o vídeo <b>para trás</b>, quadro a quadro, na velocidade escolhida; Espaço para.</p>
       <div class="tbl"><table>
         <thead><tr><th>Tecla</th><th>Ação</th></tr></thead>
         <tbody>
@@ -729,7 +733,7 @@ td:first-child{white-space:nowrap}
           <tr><td><kbd>Esc</kbd></td><td>Cancelar desenho, concluir trajetória, fechar janelas</td></tr>
           <tr><td><kbd>Enter</kbd></td><td>Fechar o polígono; confirmar texto e zoom digitado</td></tr>
           <tr><td><kbd>C</kbd></td><td>Cortar o vídeo onde a agulha está</td></tr>
-          <tr><td><kbd>Shift</kbd>+<kbd>C</kbd></td><td>Ligar ou desligar a tesoura de clique (com Camadas aberta)</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>C</kbd></td><td>Ligar ou desligar a tesoura de clique (com a Linha do tempo aberta)</td></tr>
           <tr><td><kbd>Delete</kbd> (bloco selecionado)</td><td>Excluir a parte selecionada na faixa Vídeo</td></tr>
           <tr><td><kbd>Alt</kbd> (segurando)</td><td>Soltar do ímã e das guias enquanto arrasta</td></tr>
           <tr><td>Roda do mouse</td><td>Zoom no ponto do cursor</td></tr>
@@ -741,7 +745,7 @@ td:first-child{white-space:nowrap}
     <section class="ch" id="duvidas" data-title="Dúvidas frequentes">
       <div class="ch-head"><span class="ch-num">23</span><h2 class="t">Dúvidas frequentes</h2></div>
       <h3>O vídeo não abre.</h3>
-      <p>Converta para MP4 (H.264). Vídeos .MOV do iPhone abrem melhor no Safari. Vídeos muito grandes podem demorar alguns segundos.</p>
+      <p>No app de Mac, vídeos que o app não lê direto (.mkv, .avi, .ts e outros) são convertidos sozinhos para MP4 na primeira vez, com a porcentagem na tela; o arquivo original não muda e das próximas vezes abre na hora.</p>
       <h3>O avanço quadro a quadro pula quadros ou anda devagar demais.</h3>
       <p>Confira <b>Quadros/s</b> no grupo Vídeo. Vídeos gravados em câmera lenta no celular costumam ter 120 ou 240 qps.</p>
       <h3>Minhas análises sumiram.</h3>
