@@ -64,3 +64,44 @@ p.dica{position:relative;padding-right:22px}
 .th-tip canvas{display:block;width:192px;height:108px;border-radius:6px}
 .th-tip span{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font:600 11px/1 var(--f-mono);padding:3px 6px;border-radius:4px;background:rgba(5,8,11,.85);color:#f1efe8}
 #bRev.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+/* barra de ferramentas mais compacta (cabe com Destaque e Lupa) */
+.app[data-mac] .tools{gap:1px;padding:4px}
+.app[data-mac] .tool{min-height:34px;height:34px;width:40px}
+.app[data-mac] .tool svg{width:20px;height:20px}
+.app[data-mac] .tools hr{margin:3px 0}
+.nv-obj .b.on{color:var(--accent)}
+.nv-obj .b span{font:600 10px/1 var(--f-mono);margin-left:2px}
+/* quadra em perspectiva, local do lance e mapa */
+.qd-svg{display:block;max-width:100%;height:auto;border-radius:6px}
+.qd-svg .qd-pt{fill:#ffd23f;fill-opacity:.25;stroke:#ffd23f;stroke-width:1.4;cursor:pointer}
+.qd-svg .qd-pt.used{fill-opacity:1}
+.qd-svg.wait .qd-pt{animation:qdp .9s infinite alternate}
+@keyframes qdp{to{fill-opacity:.7}}
+.qd-svg .qd-pt:hover{fill-opacity:.9}
+.qd-pick{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.qd-opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.lq{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.lq-h{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.lq-h span{flex:1}.lq-h small{opacity:.8}
+.lq .qd-svg{cursor:crosshair}
+.lq .lq-dot,.qd-map .qd-l{stroke:#05080b;stroke-width:1.6}
+.lq .lq-dot{fill:#ffd23f}
+.qd-map{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.qd-map-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qd-map-h h3{margin:0;flex:1;font:700 12px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.qd-map-h .sel{max-width:150px}
+.qd-map .qd-l{cursor:pointer}
+body.qd-aim .pane canvas{cursor:crosshair!important}
+/* apitos sem lance e busca entre jogos */
+.ap-box{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:color-mix(in srgb,#ff9f43 6%,transparent)}
+.ap-box summary{cursor:pointer;font:700 12px/1.4 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:#ff9f43}
+.ap-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;max-height:180px;overflow:auto}
+.ap-list li{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.ap-list .t{font-family:var(--f-mono);flex:1}.ap-list .d{color:var(--muted);font-size:11px}
+.bu-open{margin-top:8px;align-self:flex-start}
+.bu-card{width:min(980px,96vw);max-height:86vh}
+.bu-bar{display:flex;gap:8px;flex-wrap:wrap}.bu-bar .inp{flex:1 1 320px}
+.bu-res{overflow:auto;max-height:58vh;border:1px solid var(--line);border-radius:8px}
+.bu-res tbody tr{cursor:pointer}.bu-res tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.bu-res .mono{font-family:var(--f-mono)}
+.evb{font:700 10px/1 var(--f-mono);border:1px solid;border-radius:4px;padding:2px 5px}

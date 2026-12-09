@@ -17,7 +17,7 @@ const KEY_ACTIONS = [
 ];
 // atalhos fixos, só para consulta
 const KEY_FIXED = {
-  edicao: [["1 … 9, 0", "Marcar um lance do painel (os dez primeiros tipos)"], ["⇧ ←  /  ⇧ →", "Voltar / avançar 10 quadros"], ["⇧ Espaço", "Tocar para trás"], ["Home / End", "Início / fim do vídeo"], ["⇧ C", "Dividir com clique na faixa Vídeo"], ["[  /  ]", "Apito anterior / próximo"], ["Delete", "Apagar o desenho selecionado"], ["⌘C  ⌘X  ⌘V", "Copiar, recortar e colar trecho"], ["⌘Z  /  ⌘⇧Z", "Desfazer / refazer"], ["Esc", "Cancelar"]],
+  edicao: [["1 … 9, 0", "Marcar um lance do painel (os dez primeiros tipos)"], ["⇧ ←  /  ⇧ →", "Voltar / avançar 10 quadros"], ["⇧ Espaço", "Tocar para trás"], ["T", "O desenho selecionado segue o jogador"], ["⌘⇧F", "Buscar lances em todos os jogos"], ["Home / End", "Início / fim do vídeo"], ["⇧ C", "Dividir com clique na faixa Vídeo"], ["[  /  ]", "Apito anterior / próximo"], ["Delete", "Apagar o desenho selecionado"], ["⌘C  ⌘X  ⌘V", "Copiar, recortar e colar trecho"], ["⌘Z  /  ⌘⇧Z", "Desfazer / refazer"], ["Esc", "Cancelar"]],
   aovivo: [["Teclas dos botões", "Cortar com um botão de ação (configure em ⚙ Configurar botões)"], ["⇧ ←  /  ⇧ →", "Voltar / avançar 1 s"], ["⌘S", "Salvar a análise (.hrfbf)"], ["⌘Z  /  ⌘⇧Z", "Desfazer / refazer nos cortes"], ["Esc", "Fechar"]],
 };
 function keysLoad() { try { return JSON.parse(localStorage.getItem(KEYS_STORE) || "{}") || {}; } catch (_) { return {}; } }

@@ -612,6 +612,7 @@ app.whenReady().then(() => {
     ] },
     { role: "windowMenu" },
     { role: "help", label: "Ajuda", submenu: [
+      { label: "Buscar lances em todos os jogos", accelerator: "CmdOrCtrl+Shift+F", click: (_, w) => w && w.webContents.executeJavaScript("window.__hrBusca && window.__hrBusca()", true).catch(() => {}) },
       { label: "Atalhos de teclado", accelerator: "CmdOrCtrl+/", click: (_, w) => w && w.webContents.executeJavaScript("window.__hrAtalhos && window.__hrAtalhos()", true).catch(() => {}) },
       { label: "Mostrar as dicas de novo", click: (_, w) => w && w.webContents.executeJavaScript("window.__hrDicas && window.__hrDicas()", true).catch(() => {}) },
       { type: "separator" },

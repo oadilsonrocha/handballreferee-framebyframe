@@ -301,7 +301,7 @@ class Pane {
     this.fpsDetected = snapFps(f); this.fpsDone = true; dlog(`quadros por segundo: ${f ? f.toFixed(2) : "não detectado"}; ${m.width}x${m.height}, ${m.duration.toFixed(0)} s`);
     m.exactOn = true;
     this.showMsg("");
-    this.T = 0; this.pi = 0; this.playing = false; this.seekProg(0);
+    { const Tk = this.T > 0 && this.T < this.dur ? this.T : 0; this.T = 0; this.pi = 0; this.playing = false; this.seekProg(Tk); }   // mantém a agulha se o usuário já andou no vídeo
     const po = S.pendingOpen;
     if (po && po.pane === this) {
       S.pendingOpen = null;
