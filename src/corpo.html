@@ -1,0 +1,508 @@
+<div class="app" id="app" data-ws="edit">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="100 100 824 824" width="32" height="32" aria-hidden="true"><rect x="100" y="100" width="824" height="824" rx="185" fill="#0E3B43"/><g transform="translate(0 41.5)"><rect x="180" y="232" width="664" height="336" rx="18" fill="none" stroke="#F1EFE8" stroke-width="30"/><path d="M512 232V568M180 290A110 110 0 0 1 290 400A110 110 0 0 1 180 510M844 290A110 110 0 0 0 734 400A110 110 0 0 0 844 510" fill="none" stroke="#F1EFE8" stroke-width="30"/><rect x="180" y="652" width="664" height="68" rx="34" fill="#082A30"/><rect x="180" y="652" width="432" height="68" rx="34" fill="#2C6B74"/><path d="M612 196V790" stroke="#F3B23A" stroke-width="40" stroke-linecap="round"/><path d="M566 150H658V200L612 244 566 200Z" fill="#F3B23A" stroke="#F3B23A" stroke-width="14" stroke-linejoin="round"/></g></svg></div>
+      <div><h1>Handball Referee</h1><small>Frame by Frame · Criado por <a href="https://oadilsonrocha.netlify.app" target="_blank" rel="noopener">Dr. Adilson Rocha Ferreira</a></small></div>
+    </div>
+    <nav class="ws-tabs" role="tablist" aria-label="Áreas de trabalho">
+      <button type="button" role="tab" data-ws="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Início</span></button>
+      <button type="button" role="tab" data-ws="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 2.5 15.5-3.5 1z"/></svg><span>Biblioteca</span></button>
+      <button type="button" role="tab" data-ws="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg><span>Edição</span></button>
+      <button type="button" role="tab" data-ws="present"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/><path d="M10 7.5l4 2.5-4 2.5z"/></svg><span>Apresentar</span></button>
+    </nav>
+    <div class="top-actions">
+      <button class="btn live-btn" id="liveBtn" type="button" title="Cortar uma transmissão ao vivo (simulação com um vídeo seu)"><i class="live-dot" aria-hidden="true"></i>Ao vivo</button>
+      <button class="btn primary" id="openBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Abrir vídeo</button>
+      <div class="more-wrap">
+        <button class="btn ibtn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Mais opções" title="Mais: comparar 2 vídeos, tutorial, tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+        <div class="more-menu" id="moreMenu" hidden role="menu">
+          <button class="btn" id="uiToggle" type="button" title="Alterna entre a interface clássica e a nova, para comparar no dia a dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM14 5v14"/></svg><span id="uiToggleTxt">Usar a interface nova</span></button>
+          <button class="btn" id="focusBtn" type="button" title="Só o vídeo e uma barra flutuante (tecla F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Modo foco <kbd style="margin-left:auto">F</kbd></button>
+        <button class="btn" id="compareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="8" height="14" rx="1"/><rect x="13" y="5" width="8" height="14" rx="1"/></svg>Comparar 2 vídeos</button>
+        <a class="btn" id="helpBtn" href="tutorial.html" target="_blank" rel="noopener" title="Tutorial completo de todas as funções"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg><span>Tutorial</span></a>
+        <button class="btn ibtn" id="themeBtn" type="button" aria-label="Mudar para o tema claro" title="Tema claro / escuro"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tools" id="tools" aria-label="Ferramentas" data-in="edit"></nav>
+
+  <main class="stage" id="stage" data-compare="false" data-in="edit present"></main>
+
+  <footer class="transport" data-in="edit present">
+    <div class="hintrow"><span id="hint"></span><span id="zoneInfo"></span></div>
+    <div class="timeline">
+      <div class="marks" id="marks"></div>
+      <input type="range" class="seek" id="seek" min="0" max="1" step="any" value="0" aria-label="Posição no vídeo">
+    </div>
+    <div class="controls">
+      <div class="ctl-main">
+        <div class="group">
+          <button class="btn ibtn" id="bStart" title="Início (Home)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+          <button class="btn ibtn" id="bBack10" title="Voltar 10 quadros (Shift + ←)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5v14L3 12zM21 5v14l-9-7z"/></svg></button>
+          <button class="btn ibtn" id="bBack1" title="Quadro anterior (←)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5v14L6 12z"/><path d="M18 5h2v14h-2z"/></svg></button>
+          <button class="btn play" id="bPlay" title="Reproduzir / pausar (Espaço)"></button>
+          <button class="btn ibtn" id="bFwd1" title="Próximo quadro (→)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l10-7z"/><path d="M4 5h2v14H4z"/></svg></button>
+          <button class="btn ibtn" id="bFwd10" title="Avançar 10 quadros (Shift + →)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5v14l9-7zM12 5v14l9-7z"/></svg></button>
+          <button class="btn ibtn" id="bEnd" title="Fim (End)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="tc"><span class="t" id="tcTime">00:00,000</span><span class="f" id="tcFrame">q 0 / 0</span></div>
+        <div class="ctl-right">
+          <div class="group undo-g">
+            <button class="btn ibtn" id="bUndo" type="button" disabled title="Desfazer (⌘Z / Ctrl+Z)" aria-label="Desfazer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+            <button class="btn ibtn" id="bRedo" type="button" disabled title="Refazer (⌘⇧Z / Ctrl+Y)" aria-label="Refazer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+          </div>
+          <button class="btn" id="bShot" data-in="edit" title="Capturar quadro com anotações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Capturar</button>
+          <button class="btn" id="bExport" title="Gravar um vídeo com os lances e desenhos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Exportar</button>
+          <button class="btn" id="bLayers" hidden data-in="edit" title="Mostrar as camadas de cada objeto na linha do tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Camadas</button>
+          <button class="btn" id="bLink" hidden title="Vincular os dois vídeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span id="linkTxt">Vincular A e B</span></button>
+        </div>
+      </div>
+      <div class="ctl-tools">
+        <div class="ctl-row">
+        <div class="ctl-box" role="group" aria-labelledby="capPlay">
+          <span class="cap" id="capPlay">Vídeo</span>
+          <div class="group">
+            <select class="sel" id="rate" title="Velocidade" aria-label="Velocidade">
+          <option value="0.1">0,1×</option><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option>
+        </select>
+            <select class="sel" id="fpsSel" title="Quadros por segundo do vídeo" aria-label="Quadros por segundo"></select>
+            <div class="seg" role="group" aria-label="Proporção do player">
+              <button type="button" data-aspect="h" title="Player horizontal 16:9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="6.5" width="19" height="11" rx="1.5"/></svg>16:9</button>
+              <button type="button" data-aspect="v" title="Player vertical 9:16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="1.5"/></svg>9:16</button>
+            </div>
+          </div>
+        </div>
+        <div class="ctl-box" role="group" aria-labelledby="capZone" data-in="edit">
+          <span class="cap" id="capZone">Trecho</span>
+          <div class="group">
+            <button class="btn ibtn" id="bIn" title="Marcar o início do trecho na agulha (I)" aria-label="Marcar início do trecho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14"/><path d="M19 12H9"/><path d="M13 8l-4 4 4 4"/></svg></button>
+            <button class="btn ibtn" id="bOut" title="Marcar o fim do trecho na agulha (O)" aria-label="Marcar fim do trecho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14"/><path d="M5 12h10"/><path d="M11 8l4 4-4 4"/></svg></button>
+            <button class="btn ibtn" id="bLoop" title="Loop: tocar o trecho sem parar (R)" aria-label="Loop do trecho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a7 7 0 0 1 12-5l3 3M20 12a7 7 0 0 1-12 5l-3-3M19 4v6h-6M5 20v-6h6"/></svg></button>
+            <button class="btn ibtn ghost" id="bZoneClr" title="Limpar Início e Fim" aria-label="Limpar trecho" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+        </div>
+        <div class="ctl-box" role="group" aria-labelledby="capFrame" data-in="edit">
+          <span class="cap" id="capFrame">Quadro <span class="cap-val" id="frameLbl"></span></span>
+          <div class="group">
+            <div class="seg2">
+              <button class="btn" id="frFit" type="button" title="Mostra o vídeo inteiro, com faixas se a proporção for diferente">Inteiro</button>
+              <button class="btn" id="frFill" type="button" title="Amplia até preencher a janela 16:9 ou 9:16, cortando as bordas">Preencher</button>
+            </div>
+            <button class="btn" id="frSet" type="button" title="Usa o zoom e a posição atuais como enquadramento fixo do vídeo">Fixar</button>
+            <button class="btn" id="guidesBtn" type="button" aria-pressed="true" title="Linhas de alinhamento ao arrastar objetos, caixas e o vídeo (segure Alt para soltar)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18" stroke-dasharray="2 2.5"/><rect x="6" y="6" width="5" height="5" rx="1"/></svg>Guias</button>
+          </div>
+        </div>
+        </div>
+        <div class="ctl-row fx-row fx-off" id="fxRow" data-in="edit">
+        <span class="fx-hint" id="fxHint">Para câmera lenta e repetição, marque um trecho (<kbd>I</kbd> e <kbd>O</kbd>).</span>
+        <div class="ctl-box fx-z" id="fxSlow" role="group" aria-labelledby="capSlow" data-in="edit">
+          <span class="cap" id="capSlow"><i style="background:#3fd7ff"></i>Lento</span>
+          <div class="group">
+            <select class="sel" id="zRate" title="Velocidade do trecho lento" aria-label="Velocidade do trecho lento"><option value="0.1">0,1×</option><option value="0.25" selected>0,25×</option><option value="0.5">0,5×</option><option value="0.75">0,75×</option></select>
+            <button class="btn ibtn apply" id="bSlowZone" title="Aplicar câmera lenta no trecho (Início/Fim ou o trecho sob a agulha)" aria-label="Aplicar câmera lenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          </div>
+        </div>
+        <div class="ctl-box" role="group" aria-labelledby="capZoom" data-in="edit">
+          <span class="cap" id="capZoom"><i style="background:#c58bff"></i>Zoom</span>
+          <div class="group">
+            <button class="btn ibtn" id="zOut" title="Diminuir zoom 1% (segure para repetir)" aria-label="Diminuir zoom">−</button>
+            <label class="zoomfield" for="zPct"><input id="zPct" type="number" min="100" max="800" step="1" value="100" inputmode="numeric" aria-label="Zoom em porcentagem"><span>%</span></label>
+            <button class="btn ibtn" id="zIn" title="Aumentar zoom 1% (segure para repetir)" aria-label="Aumentar zoom">+</button>
+            <button class="btn ibtn" id="bZoomKey" type="button" title="Ponto-chave do zoom neste quadro: dentro de uma camada de zoom, guarda o enquadramento atual; o zoom anda suavemente de um ponto ao outro. Num ponto que já existe, toque de novo para apagar." aria-label="Ponto-chave do zoom"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 9-9 9-9-9z"/></svg></button>
+            <button class="btn ibtn apply" id="bZoomZone" title="Aplicar este zoom e enquadramento no trecho (Início/Fim ou o trecho sob a agulha)" aria-label="Aplicar zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          </div>
+        </div>
+        <div class="ctl-box" role="group" aria-labelledby="capFz" data-in="edit">
+          <span class="cap" id="capFz"><i style="background:#ff9f43"></i>Congelar</span>
+          <div class="group">
+            <select class="sel" id="fzDur" aria-label="Tempo congelado" title="Tempo congelado"><option value="1">1 s</option><option value="2" selected>2 s</option><option value="3">3 s</option><option value="5">5 s</option></select>
+            <button class="btn ibtn apply" id="fzAdd" type="button" title="Congelar a imagem no quadro da agulha" aria-label="Congelar quadro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          </div>
+        </div>
+        <div class="ctl-box fx-z" id="fxRep" role="group" aria-labelledby="capRp" data-in="edit">
+          <span class="cap" id="capRp"><i style="background:#a6e22e"></i>Repetir</span>
+          <div class="group">
+            <select class="sel" id="rpTimes" aria-label="Quantidade de vezes" title="Quantas vezes o trecho passa"><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option></select>
+            <button class="btn ibtn apply" id="rpAdd" type="button" title="Repetir o trecho (Início/Fim ou o trecho sob a agulha) essa quantidade de vezes" aria-label="Repetir trecho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="btabs" role="tablist" aria-label="Painel inferior" data-in="edit">
+      <button type="button" role="tab" data-bt="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Eventos <span id="btEvCount"></span></button>
+      <button type="button" role="tab" data-bt="layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Camadas</button>
+    </div>
+    <div class="layers" id="layers" hidden data-in="edit">
+      <div class="ly-bar">
+        <button class="btn on" id="lyMag" type="button" title="Gruda as pontas nas bordas dos outros objetos, no cursor e nos lances" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v8a6 6 0 0 0 12 0V3h-4v8a2 2 0 0 1-4 0V3z"/><path d="M6 7h4M14 7h4"/></svg>Ímã</button>
+        <button class="btn" id="lyAddClip" type="button" title="Coloca outro vídeo no fim da sequência">+ Vídeo</button>
+        <button class="btn" id="lyRazor" type="button" aria-pressed="false" title="Tesoura: clique na faixa Vídeo para dividir (Shift+C). A tecla C corta direto onde a agulha está"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M8.1 15.9L20 4M14 12h.01"/></svg>Cortar</button>
+        <button class="btn" id="lyDelPart" type="button" disabled title="Tira da sequência a parte selecionada na faixa Vídeo (Delete)">Excluir parte</button>
+        <span class="ly-clip" role="group" aria-label="Copiar, recortar e colar trechos">
+          <button class="btn ibtn" id="lyCopy" type="button" title="Copiar o trecho: a parte selecionada na faixa Vídeo ou o trecho de Início/Fim (⌘C / Ctrl+C)" aria-label="Copiar trecho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+          <button class="btn ibtn" id="lyCut" type="button" title="Recortar o trecho: copia e tira da sequência (⌘X / Ctrl+X)" aria-label="Recortar trecho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M8.1 15.9L20 4"/></svg></button>
+          <button class="btn ibtn" id="lyPaste" type="button" disabled title="Colar o trecho copiado na posição da agulha (⌘V / Ctrl+V)" aria-label="Colar trecho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6M9 15h4"/></svg></button>
+        </span>
+        <button class="btn ghost" id="lyRestore" type="button" hidden title="Devolve todas as partes cortadas">Restaurar cortes</button>
+        <div class="ly-zoom" role="group" aria-label="Zoom da linha do tempo" title="Zoom da linha do tempo (⌘ ou Ctrl + rolagem sobre as faixas)">
+          <button class="btn ibtn" id="lyZoomOut" type="button" aria-label="Afastar a linha do tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M8 11h6M16 16l4.5 4.5"/></svg></button>
+          <input type="range" id="lyZoom" min="0" max="1000" step="1" value="0" aria-label="Zoom da linha do tempo">
+          <button class="btn ibtn" id="lyZoomIn" type="button" aria-label="Aproximar a linha do tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M8 11h6M11 8v6M16 16l4.5 4.5"/></svg></button>
+          <span class="ly-zoom-v" id="lyZoomV">Inteiro</span>
+        </div>
+        <span class="ly-help">Arraste a agulha amarela para percorrer o vídeo. Arraste as pontas de cada faixa para mudar o início e o fim, ou o meio para mover. Segure Alt para soltar do ímã.</span>
+      </div>
+      <div class="ly-scroll"><div class="ly-grid" id="lyGrid"></div></div>
+    </div>
+    <div class="events" id="events" data-in="edit">
+      <div class="ev-bar">
+        <span class="ev-title">Eventos <span id="evCount"></span></span>
+        <select class="sel" id="fDec" aria-label="Filtrar por decisão"></select>
+        <select class="sel" id="fEval" aria-label="Filtrar por avaliação"><option value="">Todas as avaliações</option><option value="ok">Corretas</option><option value="bad">Incorretas</option><option value="doubt">Discutíveis</option><option value="miss">Não marcadas</option><option value="review">Para revisar (não corretas)</option></select>
+        <select class="sel" id="fRef" aria-label="Filtrar por árbitro"></select>
+        <button class="btn ghost" id="fClear" type="button">Limpar filtros</button>
+        <button class="btn" id="evCsv" type="button" title="Baixar os eventos filtrados em planilha (CSV)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg>CSV</button>
+      </div>
+      <div class="ev-scroll">
+        <table class="ev-table">
+          <thead><tr><th>Tempo</th><th>Decisão</th><th>Avaliação</th><th>Árbitro</th><th>Equipe</th><th>Observação</th><th><span class="sr">Ações</span></th></tr></thead>
+          <tbody id="evBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="side" id="side" data-in="edit present">
+    <section class="sec" data-in="edit">
+      <h2>Jogo</h2>
+      <div class="two">
+        <input class="inp" id="mTeamA" type="text" placeholder="Equipe A" aria-label="Nome da equipe A" autocomplete="off">
+        <input class="inp" id="mTeamB" type="text" placeholder="Equipe B" aria-label="Nome da equipe B" autocomplete="off">
+      </div>
+      <div class="two">
+        <input class="inp" id="mRef1" type="text" placeholder="Árbitro 1" aria-label="Nome do árbitro 1" autocomplete="off">
+        <input class="inp" id="mRef2" type="text" placeholder="Árbitro 2" aria-label="Nome do árbitro 2" autocomplete="off">
+      </div>
+    </section>
+    <section class="sec" data-in="edit">
+      <h2>Painel de lances <span id="lanceCount"></span></h2>
+      <div class="form" id="lStep1">
+        <select class="sel" id="lDecision" aria-label="Decisão" hidden></select>
+        <p class="note" id="tagHelp">Escolha o tipo: o lance é marcado no quadro atual. Teclas 1 a 9 e 0 marcam os dez primeiros.</p>
+        <input class="inp" id="tagSearch" type="search" placeholder="Buscar tipo de lance…" aria-label="Buscar tipo de lance" autocomplete="off">
+        <div class="dec-tools"><button class="mini" id="decEdit" type="button" aria-pressed="false" title="Mover decisões entre as seções, renomear e excluir">✎ Editar painel</button><button class="mini" id="decReset" type="button" hidden title="Volta as decisões e categorias ao padrão (os lances marcados não mudam)">Restaurar padrão</button></div>
+        <div class="tag-grid" id="tagGrid"></div>
+      </div>
+      <div class="form" id="lStep2" hidden>
+        <div class="l2-head"><span id="l2When"></span><button class="mini" id="lCancel" type="button" title="Volta para a lista de decisões sem marcar (Esc)">← Voltar</button></div>
+        <div class="l2-dec"><span class="l2-pill" id="l2Pill"></span><button class="mini" id="l2Swap" type="button" title="Escolher outra decisão para este lance">Trocar</button></div>
+        <label class="l2-other" id="l2OtherWrap" hidden>Nome do lance (é o que aparece na caixa)
+          <input class="inp" id="l2Other" type="text" maxlength="60" placeholder="Ex.: Contato no pivô" autocomplete="off">
+          <small>Ao marcar, o nome vira uma opção fixa do painel, em “Outros”.</small>
+        </label>
+        <div class="l2-role"><span>Quem decidiu</span><div class="seg2 role-seg" id="lRoleSeg" role="group" aria-label="Quem decidiu"><button class="btn" type="button" data-v="quadra">Árbitro Central</button><button class="btn" type="button" data-v="baliza">Árbitro de Gol</button></div></div>
+        <p class="note l2-cap" id="l2Cap">Avaliação da decisão</p>
+        <div class="seg-btns ev4" id="lEval" role="group" aria-label="Avaliação da decisão"></div>
+        <details class="l2-more" id="lMore">
+          <summary>Árbitro, equipe, observação e caixa</summary>
+          <div class="form">
+            <div class="two">
+              <select class="sel" id="lWho" aria-label="Árbitro que decidiu"></select>
+              <select class="sel" id="lRole" aria-label="Posição do árbitro"><option value="quadra">Árbitro Central</option><option value="baliza">Árbitro de Gol</option><option value="">Posição: —</option></select>
+            </div>
+            <div class="two">
+              <select class="sel" id="lTeam" aria-label="Equipe"></select>
+              <select class="sel" id="lPos" aria-label="Posicionamento"><option value="">Posicion.: não avaliado</option><option value="bom">Posicion. adequado</option><option value="melhorar">Posicion. a melhorar</option></select>
+            </div>
+            <input class="inp" id="lNote" type="text" placeholder="Observação (ex.: contato no braço de arremesso)" autocomplete="off">
+            <div class="box-opts">
+              <label class="field" for="bDur">Caixa visível por
+                <select class="sel" id="bDur"><option value="1">1 s</option><option value="2">2 s</option><option value="3" selected>3 s</option><option value="5">5 s</option><option value="8">8 s</option><option value="inf">Até o fim</option></select>
+              </label>
+              <label class="check" for="bTime"><input type="checkbox" id="bTime" checked> Minutagem na caixa</label>
+              <button class="mini" id="bDurAll" type="button" title="Usa essa duração em todas as caixas já marcadas">Aplicar a todas</button>
+            </div>
+          </div>
+        </details>
+        <div class="row2"><button class="btn primary" id="lAdd" type="button" hidden>Salvar alterações</button></div>
+      </div>
+      <div class="summary" id="lSummary"></div>
+      <div class="summary" id="lRefSummary"></div>
+      <ul class="anns" id="lanceList" hidden></ul>
+    </section>
+    <section class="sec" data-in="edit">
+      <h2>Relatório</h2>
+      <div id="report"></div>
+    </section>
+    <section class="sec" data-in="present">
+      <h2>Sequência de lances <span id="prCount"></span></h2>
+      <p class="note">Usa os filtros da lista de eventos da Edição.</p>
+      <div class="two">
+        <select class="sel" id="prAround" aria-label="Tempo em volta de cada lance"><option value="2,1">2 s antes · 1 s depois</option><option value="4,2" selected>4 s antes · 2 s depois</option><option value="6,3">6 s antes · 3 s depois</option></select>
+        <select class="sel" id="prHold" aria-label="Pausa no lance"><option value="0">Sem pausa</option><option value="2" selected>Pausa de 2 s</option><option value="4">Pausa de 4 s</option></select>
+      </div>
+      <label class="check" for="prAuto"><input type="checkbox" id="prAuto" checked> Avançar sozinho para o próximo</label>
+      <div class="row2">
+        <button class="btn" id="prPrev" type="button">Anterior</button>
+        <button class="btn primary" id="prPlay" type="button">Reproduzir sequência</button>
+        <button class="btn" id="prNext" type="button">Próximo</button>
+      </div>
+      <ul class="anns" id="prList"></ul>
+    </section>
+    <section class="sec" data-in="edit">
+      <h2>Câmera lenta por trecho</h2>
+      <div class="two">
+        <button class="btn" id="sFrom" type="button" title="Marca o início no quadro atual">Início: —</button>
+        <button class="btn" id="sTo" type="button" title="Marca o fim no quadro atual">Fim: —</button>
+      </div>
+      <div class="two">
+        <select class="sel" id="sRate" aria-label="Velocidade do trecho"><option value="0.1">0,1×</option><option value="0.25" selected>0,25×</option><option value="0.5">0,5×</option><option value="0.75">0,75×</option></select>
+        <button class="btn primary" id="sAdd" type="button">Adicionar trecho</button>
+      </div>
+      <div class="row2"><button class="mini" id="sFromZone" type="button">Usar a zona marcada (Início/Fim)</button></div>
+      <p class="note" id="sNote"></p>
+      <ul class="anns" id="slowList"></ul>
+    </section>
+    <section class="sec" data-in="edit">
+      <h2>Zoom por trecho</h2>
+      <p class="note">Marque Início e Fim na barra de reprodução, ajuste o zoom e arraste o vídeo (ferramenta Mover) para enquadrar, e toque em ✓ em Zoom. Para corrigir o enquadramento depois, pare dentro do trecho e ajuste: ele é atualizado.</p>
+      <label class="check" for="zOn"><input type="checkbox" id="zOn" checked> Aplicar o zoom nesses trechos</label>
+      <ul class="anns" id="zoomList"></ul>
+    </section>
+    <section class="sec" data-in="edit">
+      <h2>Análise</h2>
+      <input class="inp" id="aTitle" type="text" placeholder="Nome (ex.: Rodada 5 · 1º tempo)" autocomplete="off" aria-label="Nome da análise">
+      <div class="row2"><button class="btn primary" id="aSave">Salvar análise</button><button class="mini" id="aDownload">Baixar arquivo</button><button class="mini" id="aOpenFile">Abrir arquivo</button></div>
+      <p class="note" id="aStatus"></p>
+      <input type="file" id="aFile" accept=".json,application/json" hidden>
+    </section>
+    <section class="sec" id="savedSec">
+      <h2>Análises salvas</h2>
+      <p class="note" id="savedNote"></p>
+      <ul class="saved" id="savedList"></ul>
+    </section>
+    <section class="sec" data-in="edit">
+      <h2>Vídeo <span id="paneLetter"></span></h2>
+      <dl class="kv" id="vidInfo"></dl>
+      <ul class="anns" id="clipList"></ul>
+      <div class="row2"><button class="btn primary" id="clipAdd" type="button" title="Coloca outro vídeo no fim da sequência deste projeto">+ Adicionar vídeo à sequência</button><button class="mini" id="sampleBtn">Abrir exemplo</button></div>
+      <input type="file" id="clipFile" accept="video/*,.mov,.mp4,.m4v,.webm,.mkv" multiple hidden>
+    </section>
+    <section class="sec" data-in="edit">
+      <h2>Calibração</h2>
+      <p class="note" id="calibNote"></p>
+      <div class="row2"><button class="mini" id="calibBtn">Calibrar agora</button></div>
+    </section>
+    <section class="sec" data-in="edit">
+      <h2>Anotações <span id="annCount"></span></h2>
+      <ul class="anns" id="annList"></ul>
+      <div class="row2"><button class="mini" id="undoBtn">Apagar a última</button><button class="mini" id="clearBtn">Limpar tudo</button></div>
+    </section>
+    <section class="sec" data-in="edit">
+      <h2>Exibição</h2>
+      <label class="field" for="fadeSel">Duração de novos objetos
+        <select class="sel" id="fadeSel">
+          <option value="0.5">0,5 s</option>
+          <option value="1">1 s</option>
+          <option value="2" selected>2 s</option>
+          <option value="4">4 s</option>
+          <option value="inf">Até o fim do vídeo</option>
+        </select>
+      </label>
+      <label class="field" for="stepSel">Trajetória avança
+        <select class="sel" id="stepSel">
+          <option value="1">1 quadro</option><option value="2" selected>2 quadros</option><option value="3">3 quadros</option><option value="5">5 quadros</option>
+        </select>
+      </label>
+      <label class="check" for="bannerChk"><input type="checkbox" id="bannerChk" checked> Mostrar faixa do lance sobre o vídeo</label>
+    </section>
+    <section class="sec" data-in="edit">
+      <details>
+        <summary>Atalhos de teclado</summary>
+        <div class="keys">
+          <kbd>Espaço</kbd><span>Reproduzir / pausar</span>
+          <kbd>← →</kbd><span>Quadro anterior / próximo</span>
+          <kbd>Shift + ← →</kbd><span>10 quadros</span>
+          <kbd>Home / End</kbd><span>Início / fim</span>
+          <kbd>I / O</kbd><span>Início / fim da zona</span>
+          <kbd>R</kbd><span>Repetir zona</span>
+          <kbd>M</kbd><span>Marcar lance no quadro atual</span>
+          <kbd>⌘Z / Delete</kbd><span>Desfazer anotação</span>
+          <kbd>Esc</kbd><span>Cancelar ou concluir trajetória</span>
+          <kbd>Roda do mouse</kbd><span>Zoom no ponto</span>
+        </div>
+      </details>
+    </section>
+  </aside>
+
+  <main class="home" id="home" data-in="home">
+    <div class="home-in">
+      <div class="home-brand"><svg viewBox="100 100 824 824" width="60" height="60" aria-hidden="true"><rect x="100" y="100" width="824" height="824" rx="185" fill="#0E3B43"/><g transform="translate(0 41.5)"><rect x="180" y="232" width="664" height="336" rx="18" fill="none" stroke="#F1EFE8" stroke-width="30"/><path d="M512 232V568M180 290A110 110 0 0 1 290 400A110 110 0 0 1 180 510M844 290A110 110 0 0 0 734 400A110 110 0 0 0 844 510" fill="none" stroke="#F1EFE8" stroke-width="30"/><rect x="180" y="652" width="664" height="68" rx="34" fill="#082A30"/><rect x="180" y="652" width="432" height="68" rx="34" fill="#2C6B74"/><path d="M612 196V790" stroke="#F3B23A" stroke-width="40" stroke-linecap="round"/><path d="M566 150H658V200L612 244 566 200Z" fill="#F3B23A" stroke="#F3B23A" stroke-width="14" stroke-linejoin="round"/></g></svg><div><h2>Handball Referee</h2><p>Frame by Frame · Criado por <a href="https://oadilsonrocha.netlify.app" target="_blank" rel="noopener">Dr. Adilson Rocha Ferreira</a></p></div></div>
+      <div class="home-cards">
+        <button class="home-card main" id="hOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><b>Abrir vídeo</b><span>Clique para escolher ou arraste um ou mais vídeos para cá. Os outros vão para a bandeja.</span></button>
+        <button class="home-card" id="hAna" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM10 9l5 3-5 3z"/><path d="M15 20l2 2 4-4" stroke="#3dd68c"/></svg><b>Analisar jogo</b><span>Abra um jogo gravado ou uma análise salva (.hrfbf) e marque os lances com os botões de ação.</span></button>
+        <button class="home-card" id="hLive" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#f06a6e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 12a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg><b>Assistir uma live</b><span id="hLiveTxt">Cole o link do YouTube e corte os lances enquanto o jogo acontece.</span></button>
+        <button class="home-card" id="hCompare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h8v14H3zM13 5h8v14h-8z"/></svg><b>Comparar 2 vídeos</b><span>Dois ângulos do mesmo lance lado a lado.</span></button>
+      </div>
+      <section class="home-recent" aria-labelledby="hRecentH">
+        <div class="home-rh"><h3 id="hRecentH">Continuar de onde parou</h3><button class="btn" id="hLib" type="button">Biblioteca de vídeos</button></div>
+        <ul class="home-list" id="homeRecent"></ul>
+      </section>
+    </div>
+  </main>
+
+  <main class="library" id="library" data-in="library">
+    <section class="lib-col">
+      <div class="lib-head">
+        <div><h2 class="lib-h">Vídeos da sessão</h2><p class="note">Os vídeos ficam só neste navegador enquanto a página estiver aberta. Nada é enviado para a internet.</p></div>
+        <button class="btn primary" id="libAdd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Adicionar vídeos</button>
+        <input type="file" id="libFile" accept="video/*,.mov,.mp4,.m4v,.webm,.mkv" multiple hidden>
+      </div>
+      <div class="lib-drop" id="libDrop">Arraste vídeos para cá</div>
+      <div class="lib-grid" id="libGrid"></div>
+    </section>
+    <section class="lib-col" id="libSavedCol">
+      <div class="lib-head"><h2 class="lib-h">Análises</h2></div>
+    </section>
+  </main>
+
+  <div class="tray" id="tray" data-in="edit present">
+    <span class="tray-cap">Bandeja</span>
+    <button class="btn tray-add" id="trayAdd" type="button" title="Carrega vários vídeos na bandeja, sem colocar na linha do tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Vídeos</button>
+    <input type="file" id="trayFile" accept="video/*,.mov,.mp4,.m4v,.webm,.mkv" multiple hidden>
+    <div class="tray-items" id="trayItems"></div>
+  </div>
+</div>
+
+<div class="modal live-modal" id="liveModal" hidden>
+  <div class="modal-card live-card" role="dialog" aria-modal="true" aria-labelledby="liveTitle">
+    <div class="live-head">
+      <h3 id="liveTitle"><i class="live-dot" aria-hidden="true"></i>Ao vivo <span class="live-sim">simulação</span></h3>
+      <div class="live-head-r"><button class="btn" id="lvSaveA" type="button" hidden title="Salva um arquivo .hrfbf com o endereço do vídeo e todos os cortes e ações (⌘S)">Salvar análise</button><button class="btn" id="lvOpenA" type="button" hidden title="Abrir outro jogo ou outra análise">Abrir…</button><button class="btn" id="liveStop" type="button" hidden title="Encerra a transmissão simulada (os cortes continuam na lista e na bandeja)">Encerrar</button><button class="btn" id="liveClose" type="button" title="Volta para a edição (a transmissão continua chegando)">‹ Voltar à edição</button></div>
+    </div>
+    <div class="live-setup ana-setup" id="anaSetup" hidden>
+      <p class="note">Abra o vídeo de um jogo para analisar com os botões de ação, ou uma análise salva (<b>.hrfbf</b>), que já traz o jogo e todos os cortes marcados.</p>
+      <div class="ana-picks">
+        <button class="home-card main" id="anaVideo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM10 9l5 3-5 3z"/></svg><b>Abrir jogo</b><span>Um vídeo do computador (MP4, MOV…).</span></button>
+        <button class="home-card" id="anaFile" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 14h8M8 17h5"/></svg><b>Abrir análise</b><span>Um arquivo .hrfbf salvo antes.</span></button>
+      </div>
+      <input type="file" id="anaVidIn" accept="video/*,.mov,.mp4,.m4v,.webm,.mkv" hidden>
+      <input type="file" id="anaHrIn" accept=".hrfbf,application/json" hidden>
+    </div>
+    <div class="live-setup" id="liveSetup">
+      <p class="note">No app de Mac, aqui você cola o link da live do YouTube. No navegador, a live é simulada com um vídeo seu: ele chega em tempo real, como uma transmissão, e você só pode assistir e cortar o que já chegou.</p>
+      <div class="live-row">
+        <label class="field grow">Link da live (YouTube)<input class="inp" id="liveUrl" type="url" placeholder="https://www.youtube.com/live/… · disponível no app de Mac" disabled></label>
+      </div>
+      <div class="live-row">
+        <label class="field grow">Vídeo que faz o papel da live<select class="sel" id="liveSrc"></select></label>
+        <button class="btn" id="livePick" type="button">Escolher arquivo…</button>
+        <input type="file" id="liveFile" accept="video/*,.mov,.mp4,.m4v,.webm,.mkv" hidden>
+      </div>
+      <div class="live-row">
+        <label class="field">A live começa em<input class="inp" id="liveStart" type="text" value="00:00:00" inputmode="numeric" title="Ponto do vídeo em que a transmissão começa (hh:mm:ss)"></label>
+        <label class="field">Velocidade da simulação<select class="sel" id="liveSpeed"><option value="1" selected>1× (tempo real)</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <button class="btn primary" id="liveGo" type="button">Iniciar transmissão</button>
+      </div>
+    </div>
+    <div class="live-main" id="liveMain" hidden>
+      <div class="live-left">
+        <div class="live-video"><video id="liveVid" playsinline muted></video><span class="live-badge" id="liveBadge">● AO VIVO</span><span class="live-mark" id="liveMarkTag" hidden></span></div>
+        <div class="lv-ruler" id="lvRuler" aria-hidden="true"></div>
+        <div class="live-bar" id="liveBar" title="Clique ou arraste para ir a um ponto. ⌘ + rolagem: zoom; rolagem: andar na linha do tempo."><div class="live-rec" id="liveRec"></div><div class="live-cuts" id="liveCutsBar"></div><div class="live-in" id="liveInMk" hidden></div><div class="live-head-mk" id="liveHeadMk"><i class="lv-phh" aria-hidden="true"></i></div></div>
+        <div class="live-times"><span id="liveCur">00:00:00,000</span><span id="liveInfo"></span>
+          <span class="lv-zoom"><button class="btn ibtn mini" id="lvZoomOut" type="button" aria-label="Diminuir o zoom da linha do tempo">−</button><input type="range" id="lvZoom" min="0" max="1000" value="0" aria-label="Zoom da linha do tempo"><button class="btn ibtn mini" id="lvZoomIn" type="button" aria-label="Aumentar o zoom da linha do tempo">+</button><span id="lvZoomV">tudo</span></span></div>
+        <div class="live-ctl">
+          <button class="btn ibtn" id="lvBack" type="button" title="Voltar 5 s (J)" aria-label="Voltar 5 segundos">−5</button>
+          <button class="btn ibtn" id="lvBack1" type="button" title="Voltar 1 s (Shift+←)" aria-label="Voltar 1 segundo">−1</button>
+          <button class="btn ibtn" id="lvPrev" type="button" title="Quadro anterior (←)" aria-label="Quadro anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM19 5v14l-10-7z"/></svg></button>
+          <button class="btn ibtn primary" id="lvPlay" type="button" title="Tocar / pausar (espaço)" aria-label="Tocar ou pausar"></button>
+          <button class="btn ibtn" id="lvNext" type="button" title="Próximo quadro (→)" aria-label="Próximo quadro"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button>
+          <button class="btn ibtn" id="lvFwd1" type="button" title="Avançar 1 s (Shift+→)" aria-label="Avançar 1 segundo">+1</button>
+          <button class="btn ibtn" id="lvFwd" type="button" title="Avançar 5 s (L)" aria-label="Avançar 5 segundos">+5</button>
+          <button class="btn" id="lvLive" type="button" title="Ir para o ponto mais recente (K)">Ao vivo ⏭</button>
+          <span class="live-sep"></span>
+          <button class="btn ibtn live-in-btn" id="lvIn" type="button" title="Marcar o início do corte no quadro que está na tela (I)" aria-label="Marcar início do corte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14"/><path d="M19 12H9"/><path d="M13 8l-4 4 4 4"/></svg></button>
+          <button class="btn ibtn live-out-btn" id="lvOut" type="button" title="Marcar o fim e criar o corte (O)" aria-label="Marcar fim do corte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14"/><path d="M5 12h10"/><path d="M11 8l4 4-4 4"/></svg></button>
+          <label class="field inl">Margem<select class="sel" id="lvMargin" title="Tempo extra antes do início e depois do fim, para ajustar depois na edição"><option value="0">0 s</option><option value="1">1 s</option><option value="2" selected>2 s</option><option value="3">3 s</option><option value="5">5 s</option></select></label>
+        </div>
+        <p class="note live-msg" id="lvMsg">Assista à live. Num lance, toque no botão de ação (ou na tecla dele): o corte é criado na hora, com a janela de tempo do botão. Para um corte livre, marque o início (<b>|←</b>, I) e o fim (<b>→|</b>, O). Pode voltar no tempo para marcar com calma: o corte usa o tempo da gravação, então bate no quadro.</p>
+      </div>
+      <aside class="live-side">
+        <div class="live-side-h"><b>Cortes <span id="lvCount"></span></b><label class="check" for="lvAuto"><input type="checkbox" id="lvAuto"> Mandar direto para a edição</label></div>
+        <ol class="live-list" id="lvList"></ol>
+        <div class="live-allrow"><button class="btn primary" id="lvAll" type="button" disabled>Todos para a edição</button><button class="btn" id="lvDlAll" type="button" disabled title="Grava cada corte como um arquivo de vídeo e baixa">Baixar todos</button></div>
+        <div class="lv-split" id="lvSplit" title="Arraste para cima ou para baixo para dividir o espaço entre os cortes e os botões"><button class="lv-grip" id="lvGrip" type="button" aria-label="Arrastar para redimensionar a lista de cortes e o painel de ações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button></div>
+        <div class="lv-acts-wrap">
+          <div class="lv-acts-h"><span>Ações</span><small></small><button class="btn mini" id="lvGridEdit" type="button" aria-pressed="false" title="Mover e redimensionar os botões na grade">✎ Editar</button><button class="btn mini" id="lvCfg" type="button" title="Criar botões, mudar nome, cor, tecla e janela de tempo">⚙</button></div>
+          <p class="lv-grid-help" id="lvGridHelp" hidden>Arraste um botão para mudar de lugar. Puxe o canto (◢) para mudar a largura e a altura. Toque em <b>Concluir</b> para salvar.</p>
+          <div class="lv-acts-scroll"><div class="lv-acts" id="lvActs"></div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="btnModal" hidden>
+  <div class="modal-card btn-card" role="dialog" aria-modal="true" aria-labelledby="btnTitle">
+    <div class="live-head"><h3 id="btnTitle">Botões de ação</h3><button class="btn ibtn" id="bcClose" type="button" aria-label="Fechar">×</button></div>
+    <p class="note"><b>Instantâneo</b> (borda cheia): um toque cria o corte com o tempo antes e depois daquele momento. <b>Manual</b> (borda tracejada): o 1º toque começa o corte e o 2º termina. A decisão ligada ao botão vira lance na Edição quando você escolhe a avaliação do corte.</p>
+    <div class="bc-head"><span>Modo</span><span>Tecla</span><span>Cor</span><span>Nome</span><span>Decisão</span><span>Janela (s antes · s depois)</span><span></span></div>
+    <div class="bc-list" id="bcList"></div>
+    <div class="row2"><button class="btn" id="bcAddI" type="button">+ Botão instantâneo</button><button class="btn" id="bcAddM" type="button">+ Botão manual</button><button class="btn ghost" id="bcReset" type="button">Restaurar padrão</button></div>
+    <div class="bc-foot"><span class="bc-dirty" id="bcDirty" hidden>Alterações não salvas</span><button class="btn" id="bcCancel" type="button">Cancelar</button><button class="btn primary" id="bcSave" type="button">Salvar</button></div>
+  </div>
+</div>
+
+<div class="modal" id="shotModal" hidden>
+  <div class="modal-card">
+    <h3>Quadro capturado</h3>
+    <img id="shotImg" alt="Quadro capturado com anotações">
+    <p class="note" id="shotMsg"></p>
+    <div class="row2"><button class="btn primary" id="shotSave">Salvar imagem</button><button class="btn" id="shotCopy">Copiar imagem</button><button class="btn" id="shotClose">Fechar</button></div>
+  </div>
+</div>
+
+<div class="modal" id="expModal" hidden>
+  <div class="modal-card" style="width:min(540px,100%)">
+    <h3>Exportar vídeo</h3>
+    <div class="exp-presets" id="ePresets" role="group" aria-label="Predefinições">
+      <button class="exp-p" type="button" data-p="wa"><b>WhatsApp</b><span>MP4 · 30 quadros · qualidade média. Abre em qualquer celular.</span></button>
+      <button class="exp-p" type="button" data-p="pres"><b>Apresentação</b><span>MP4 · quadros do vídeo · qualidade alta. Para aula e PowerPoint.</span></button>
+      <button class="exp-p" type="button" data-p="light"><b>Arquivo leve</b><span>WebM · quadros do vídeo · qualidade alta. Bem menor, para guardar.</span></button>
+    </div>
+    <div class="opt-grid" id="expForm">
+      <label for="eRange">Trecho</label>
+      <select class="sel" id="eRange"><option value="lances">Compilação dos lances</option><option value="zone">Zona marcada</option><option value="all">Vídeo inteiro</option></select>
+      <label for="eFilter" class="lo">Quais lances</label>
+      <select class="sel lo" id="eFilter"><option value="all">Todos</option><option value="review">Incorretos, discutíveis e não marcados</option><option value="ok">Só os corretos</option></select>
+      <label for="eAround" class="lo">Em volta do lance</label>
+      <select class="sel lo" id="eAround"><option value="2,1">2 s antes · 1 s depois</option><option value="4,2" selected>4 s antes · 2 s depois</option><option value="6,3">6 s antes · 3 s depois</option></select>
+      <span class="lab">Enquadramento</span>
+      <span class="note ok" id="eFmtNote"></span>
+      <label for="eSpeed">Velocidade</label>
+      <select class="sel" id="eSpeed"><option value="1">Normal (1×)</option><option value="0.5">Câmera lenta (0,5×)</option><option value="0.25">Câmera lenta (0,25×)</option></select>
+      <label for="eHold">Congelar no lance</label>
+      <select class="sel" id="eHold"><option value="0">Não congelar</option><option value="2" selected>2 s</option><option value="3">3 s</option><option value="5">5 s</option></select>
+      <span></span><label class="check" for="eAnn"><input type="checkbox" id="eAnn" checked> Desenhos e medições</label>
+      <span></span><label class="check" for="eBanner"><input type="checkbox" id="eBanner" checked> Faixa com decisão e avaliação</label>
+      <span></span><label class="check" for="eZoom"><input type="checkbox" id="eZoom" checked> Aplicar o zoom dos trechos</label>
+    </div>
+    <details class="exp-adv" id="eAdv"><summary>Avançado: formato, quadros por segundo e qualidade</summary><div class="opt-grid">
+      <label for="eFmt">Formato</label>
+      <select class="sel" id="eFmt"><option value="mp4" selected>MP4 (H.264): abre em tudo</option><option value="webm">WebM (VP9): arquivo menor</option></select>
+      <label for="eFps">Quadros por segundo</label>
+      <select class="sel" id="eFps"><option value="orig" selected>Iguais ao vídeo</option><option value="25">25</option><option value="30">30</option><option value="50">50</option><option value="60">60</option></select>
+      <label for="eQual">Qualidade</label>
+      <select class="sel" id="eQual"><option value="medium">Média (arquivo menor)</option><option value="high" selected>Alta</option><option value="very_high">Muito alta (arquivo maior)</option></select>
+    </div></details>
+    <div class="exp-prev"><canvas id="ePrev" width="192" height="108" aria-label="Prévia do enquadramento"></canvas><p class="note" id="eInfo"></p></div>
+    <div class="progress" id="eProg" hidden><i></i></div>
+    <video id="eVideo" controls playsinline hidden></video>
+    <div class="row2"><button class="btn primary" id="eStart">Exportar</button><button class="btn primary" id="eSave" hidden>Salvar vídeo</button><button class="btn" id="eClose">Fechar</button></div>
+  </div>
+</div>
+<div id="vholder" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden" aria-hidden="true"></div>

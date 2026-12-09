@@ -1,0 +1,6 @@
+# gerado por build.js
+app/
+# programas do Mac (ffmpeg, yt-dlp, deno) e de teste: ficam fora do repositório
+bin/
+node_modules/
+.DS_Store
