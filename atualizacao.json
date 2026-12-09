@@ -1,0 +1,11 @@
+{
+ "versao": "1.5.0",
+ "notas": "O desenho segue o jogador (T), Destaque e Lupa, quadra em perspectiva com medidas no chão, local dos lances e mapa com calor, apitos sem lance, busca em todos os jogos (⌘⇧F).",
+ "partes": [
+  "HandballReferee-Mac.zip.000",
+  "HandballReferee-Mac.zip.001",
+  "HandballReferee-Mac.zip.002"
+ ],
+ "sha256": "95954d83878fac3f22fce154d5d14a87a56e30f8550c7a2049f14532f00de0cf",
+ "publicadoEm": "2026-12-09T01:37:13.810Z"
+}
