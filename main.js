@@ -438,36 +438,49 @@ async function appUpdate(manual) {
   if (!manual) { try { if (Date.now() - fs.statSync(stamp).mtimeMs < 20 * 3600e3) return; } catch (_) {} }
   let rel;
   try {
-    const r = await net.fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { "user-agent": "HandballReferee", accept: "application/vnd.github+json" } });
-    if (r.ok) rel = await r.json();
-    else {
-      // limite da API do GitHub: descobre a versão pelo endereço da página e usa o nome padrão do arquivo
-      const h = await net.fetch(`https://github.com/${repo}/releases/latest`, { headers: { "user-agent": "HandballReferee" } });
-      const m = /\/tag\/([^/?#]+)/.exec(h.url || "");
-      if (!m) throw new Error("GitHub respondeu " + r.status);
-      const tag = decodeURIComponent(m[1]);
-      rel = { tag_name: tag, body: "", assets: [{ name: "HandballReferee-Mac.zip", browser_download_url: `https://github.com/${repo}/releases/download/${encodeURIComponent(tag)}/HandballReferee-Mac.zip` }] };
+    // 1º: ramo "versoes" do repositório (atualizacao.json + o .zip em partes); 2º: página Releases do GitHub
+    rel = await branchRelease(repo).catch(e => { alog("atualização (ramo versoes): " + e.message); return null; });
+    if (!rel) {
+      const r = await net.fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { "user-agent": "HandballReferee", accept: "application/vnd.github+json" } });
+      if (!r.ok) throw new Error("GitHub respondeu " + r.status);
+      rel = await r.json();
     }
     fs.mkdirSync(DATA(), { recursive: true }); fs.writeFileSync(stamp, new Date().toISOString());
   } catch (e) { alog("atualização: " + e.message); return say("warning", "Não foi possível verificar se há versão nova.", e.message); }
   const tag = rel.tag_name || rel.name || "";
   if (!newer(tag, app.getVersion())) return say("info", `Você já tem a versão mais nova (${app.getVersion()}).`);
-  const asset = (rel.assets || []).find(a => /mac.*\.zip$/i.test(a.name)) || (rel.assets || []).find(a => /\.zip$/i.test(a.name));
+  const asset = rel.parts ? rel : (rel.assets || []).find(a => /mac.*\.zip$/i.test(a.name)) || (rel.assets || []).find(a => /\.zip$/i.test(a.name));
   if (!asset) return say("warning", `A versão ${tag} foi publicada sem o arquivo .zip do app.`);
   const ask = await dialog.showMessageBox(win, { type: "info", title: "Atualizações", message: `Versão nova disponível: ${tag.replace(/^v/i, "")}`,
     detail: `Você tem a ${app.getVersion()}. ${String(rel.body || "").slice(0, 600)}`, buttons: ["Instalar e reiniciar", "Depois"], defaultId: 0, cancelId: 1 });
   if (ask.response !== 0) return;
   if ([...lives.values()].some(L => !L.stopped)) return dialog.showMessageBox(win, { type: "info", title: "Atualizações", message: "Termine a live antes de atualizar o app." });
-  try { await installUpdate(asset.browser_download_url, tag); }
+  try { await installUpdate(asset.parts || [asset.browser_download_url], tag, asset.sha256); }
   catch (e) { alog("atualização falhou: " + e.stack); dialog.showMessageBox(win, { type: "warning", title: "Atualizações", message: "Não foi possível instalar a versão nova.", detail: e.message }); }
 }
-async function installUpdate(url, tag) {
+// versões publicadas num ramo do repositório: atualizacao.json diz a versão, as partes do .zip e o sha256
+async function branchRelease(repo) {
+  const base = process.env.HR_UPDATE_RAW || `https://raw.githubusercontent.com/${repo}/versoes/`;   // HR_UPDATE_RAW: testes
+  const raw = f => base + f;
+  const r = await net.fetch(raw("atualizacao.json") + "?t=" + Date.now(), { headers: { "user-agent": "HandballReferee", "cache-control": "no-cache" } });
+  if (!r.ok) throw new Error("respondeu " + r.status);
+  const m = await r.json();
+  if (!m || !m.versao || !Array.isArray(m.partes) || !m.partes.length) throw new Error("atualizacao.json incompleto");
+  return { tag_name: m.versao, body: m.notas || "", parts: m.partes.map(raw), sha256: m.sha256 || "" };
+}
+async function installUpdate(urls, tag, sha256) {
+  const tmp = fs.mkdtempSync(path.join(app.getPath("temp"), "hr-atualizacao-")), zip = path.join(tmp, "app.zip");
+  const out = fs.createWriteStream(zip), hash = require("crypto").createHash("sha256");
+  for (const url of urls) {   // baixa as partes em ordem, juntando no mesmo arquivo
+    const r = await net.fetch(url, { headers: { "user-agent": "HandballReferee" } }); if (!r.ok) throw new Error("download respondeu " + r.status);
+    await new Promise((ok, bad) => { const src = Readable.fromWeb(r.body); src.on("data", d => hash.update(d)); src.on("end", ok); src.on("error", bad); src.pipe(out, { end: false }); });
+  }
+  await new Promise(ok => out.end(ok));
+  if (sha256 && hash.digest("hex") !== sha256.toLowerCase()) throw new Error("o arquivo baixado veio diferente do publicado (sha256)");
+  if (process.env.HR_UPDATE_KEEP) fs.copyFileSync(zip, process.env.HR_UPDATE_KEEP);   // testes
   const bundle = path.resolve(process.execPath, "..", "..", "..");   // …/Handball Referee.app
   if (!/\.app$/.test(bundle)) throw new Error("o app não está num pacote .app (modo de desenvolvimento)");
   fs.accessSync(path.dirname(bundle), fs.constants.W_OK);
-  const tmp = fs.mkdtempSync(path.join(app.getPath("temp"), "hr-atualizacao-")), zip = path.join(tmp, "app.zip");
-  const r = await net.fetch(url, { headers: { "user-agent": "HandballReferee" } }); if (!r.ok) throw new Error("download respondeu " + r.status);
-  await new Promise((ok, bad) => { const out = fs.createWriteStream(zip); Readable.fromWeb(r.body).pipe(out).on("finish", ok).on("error", bad); });
   const x = await run("/usr/bin/ditto", ["-x", "-k", zip, path.join(tmp, "novo")]); if (x.code !== 0) throw new Error("não deu para abrir o .zip: " + lastLine(x.err));
   const found = fs.readdirSync(path.join(tmp, "novo")).find(f => f.endsWith(".app")); if (!found) throw new Error("o .zip não tem o app");
   const fresh = path.join(tmp, "novo", found);

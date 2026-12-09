@@ -113,17 +113,21 @@ const TESTS = {
     } finally { await T2.app.close(); }
   },
   async atualizacao() {
-    const T = await launch("atualizacao", { env: { HR_UPDATE_REPO: "yt-dlp/yt-dlp" } });
+    // um "ramo versoes" falso: atualizacao.json + o .zip em 2 partes, servidos localmente
+    const dir = fs.mkdtempSync(path.join(OUT, "versoes-")), crypto = require("crypto");
+    const blob = crypto.randomBytes(300000); fs.writeFileSync(path.join(dir, "p.001"), blob.subarray(0, 120000)); fs.writeFileSync(path.join(dir, "p.002"), blob.subarray(120000));
+    fs.writeFileSync(path.join(dir, "atualizacao.json"), JSON.stringify({ versao: "9.9.9", notas: "teste", partes: ["p.001", "p.002"], sha256: crypto.createHash("sha256").update(blob).digest("hex") }));
+    const S = await new Promise(res => { const sv = http.createServer((q, r) => { const f = path.join(dir, q.url.split("?")[0]); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200); fs.createReadStream(f).pipe(r); }).listen(0, "127.0.0.1", () => res(sv)); });
+    const keep = path.join(OUT, "baixado.zip");
+    const T = await launch("atualizacao", { env: { HR_UPDATE_RAW: `http://127.0.0.1:${S.address().port}/`, HR_UPDATE_KEEP: keep } });
     try {
       await T.app.evaluate(({ Menu }) => { const h = Menu.getApplicationMenu().items.find(i => i.role === "help" || /Ajuda/.test(i.label)); h.submenu.items.find(i => /atualiza/i.test(i.label)).click(); });
       let log = [];
-      for (let i = 0; i < 60; i++) { await T.home.waitForTimeout(500); log = await T.app.evaluate(() => global.__dlgLog); if (log.some(l => /Não foi possível instalar|já tem|sem o arquivo|Não foi possível verificar/.test(l[1]))) break; }
+      for (let i = 0; i < 40; i++) { await T.home.waitForTimeout(300); log = await T.app.evaluate(() => global.__dlgLog); if (log.some(l => /Não foi possível|já tem/.test(l[1]))) break; }
       const msgs = log.filter(l => l[0] === "msg").map(l => l[1] + (l[2] ? " — " + String(l[2]).slice(0, 80) : ""));
-      const semRede = msgs.some(m => /Não foi possível verificar/.test(m) && /403|429|ENOTFOUND|net::/.test(m));
-      if (!semRede) {
-        check(msgs.some(m => /Versão nova disponível/.test(m)), "não achou a versão nova: " + msgs.join(" | "));
-        check(msgs.some(m => /Não foi possível instalar/.test(m) && /desenvolvimento|zip/.test(m)), "não tentou instalar: " + msgs.join(" | "));
-      }
+      check(msgs.some(m => /Versão nova disponível: 9\.9\.9/.test(m)), "não achou a versão nova: " + msgs.join(" | "));
+      check(msgs.some(m => /Não foi possível instalar/.test(m) && /desenvolvimento/.test(m)), "não baixou e conferiu o arquivo: " + msgs.join(" | "));
+      check(fs.existsSync(keep) && Buffer.compare(fs.readFileSync(keep), blob) === 0, "as partes não foram juntadas certo");
       // relatório para suporte
       await T.app.evaluate(({ Menu, app }) => { app.setPath("desktop", process.env.HR_USERDATA + "/Mesa"); const h = Menu.getApplicationMenu().items.find(i => i.role === "help" || /Ajuda/.test(i.label)); h.submenu.items.find(i => /relatório/i.test(i.label)).click(); });
       await T.home.waitForTimeout(2500);
@@ -131,8 +135,7 @@ const TESTS = {
       check(z.length === 1, "o relatório não foi gerado");
       const inside = cp.execSync(`unzip -Z1 "${path.join(mesa, z[0])}"`).toString();
       check(/sistema\.txt/.test(inside) && /registro-app\.txt/.test(inside), "relatório incompleto: " + inside);
-      return semRede ? { github: "sem acesso daqui; verificação pulada" } : { mensagens: msgs.length };
-    } finally { await T.app.close(); }
+    } finally { await T.app.close(); S.close(); }
   },
   async dados() {
     const T = await launch("dados");
